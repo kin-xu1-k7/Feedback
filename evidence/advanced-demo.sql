@@ -1,0 +1,14 @@
+﻿SELECT 'VIEWS' AS section;
+SELECT * FROM v_assignment_summary ORDER BY assignment_id;
+SELECT * FROM v_faculty_summary ORDER BY faculty_id;
+SELECT 'INDEXES' AS section;
+SELECT index_name, table_name, column_name FROM information_schema.statistics WHERE table_schema='feedback_demo' AND index_name IN ('ix_assignment_term_course','ix_feedback_assignment') ORDER BY index_name, seq_in_index;
+SELECT 'PROCEDURES AND FUNCTIONS' AS section;
+CALL sp_assignment_summary(1);
+CALL sp_course_summary(1,1);
+SELECT fn_feedback_count(1) AS response_count, fn_criterion_average(1,'clarity') AS clarity_average;
+CALL sp_cursor_faculty_summaries();
+SELECT 'TRIGGER DEFINITIONS' AS section;
+SHOW CREATE TRIGGER trg_feedback_audit_insert;
+SHOW CREATE TRIGGER trg_feedback_audit_update;
+SHOW CREATE TRIGGER trg_feedback_date_insert;

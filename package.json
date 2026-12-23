@@ -1,0 +1,1 @@
+{"name":"feedback-analysis-demo","version":"1.0.0","private":true,"scripts":{"start":"node backend/app.js","db:setup":"powershell -ExecutionPolicy Bypass -File scripts/setup-db.ps1"},"engines":{"node":">=22.13"}}

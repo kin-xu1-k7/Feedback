@@ -1,0 +1,159 @@
+--------------
+DROP PROCEDURE
+IF EXISTS sp_cursor_faculty_summaries
+--------------
+
+--------------
+CREATE PROCEDURE sp_cursor_faculty_summaries()
+BEGIN
+DECLARE done INT DEFAULT 0;
+DECLARE nm VARCHAR(100);
+DECLARE n INT;
+DECLARE av DECIMAL(5,2);
+DECLARE cur CURSOR FOR
+SELECT faculty,
+SUM(response_count),
+ROUND(AVG(overall_average),2)
+FROM v_assignment_summary
+GROUP BY faculty;
+DECLARE CONTINUE HANDLER
+FOR NOT FOUND SET done = 1;
+OPEN cur;
+read_loop :
+LOOP
+FETCH cur INTO nm, n, av;
+IF done = 1
+THEN LEAVE read_loop;
+END IF;
+SELECT nm AS faculty_name,
+n AS response_count, av
+AS overall_average;
+END LOOP;
+CLOSE cur;
+END
+--------------
+
+--------------
+SELECT index_name, table_name, column_name
+FROM information_schema.statistics
+WHERE table_schema =
+'feedback_demo_lab'
+AND index_name IN('ix_assignment_term_course','ix_feedback_assignment')
+ORDER BY index_name, seq_in_index
+--------------
+
++---------------------------+----------------+---------------+
+| INDEX_NAME                | TABLE_NAME     | COLUMN_NAME   |
++---------------------------+----------------+---------------+
+| ix_assignment_term_course | faculty_course | term_id       |
+| ix_assignment_term_course | faculty_course | course_id     |
+| ix_assignment_term_course | faculty_course | faculty_id    |
+| ix_feedback_assignment    | feedback       | assignment_id |
+| ix_feedback_assignment    | feedback       | submitted_at  |
++---------------------------+----------------+---------------+
+--------------
+SELECT *
+FROM v_assignment_summary
+ORDER BY assignment_id
+--------------
+
++---------------+------------+-----------------+-----------+-------------+------------------+---------+-----------+----------------+-----------------+
+| assignment_id | faculty_id | faculty         | course_id | course_code | course           | term_id | term_name | response_count | overall_average |
++---------------+------------+-----------------+-----------+-------------+------------------+---------+-----------+----------------+-----------------+
+|             1 |          1 | Dr. Meera Rao   |         1 | CSE201      | Database Systems |       1 | Fall 2026 |              6 |            4.50 |
+|             2 |          2 | Prof. Kabir Sen |         1 | CSE201      | Database Systems |       1 | Fall 2026 |              3 |            4.50 |
+|             3 |          1 | Dr. Meera Rao   |         2 | CSE205      | Web Engineering  |       1 | Fall 2026 |              0 |            NULL |
++---------------+------------+-----------------+-----------+-------------+------------------+---------+-----------+----------------+-----------------+
+--------------
+SELECT *
+FROM v_faculty_summary
+ORDER BY faculty_id
+--------------
+
++------------+-----------------+----------------+-----------------+
+| faculty_id | faculty         | response_count | overall_average |
++------------+-----------------+----------------+-----------------+
+|          1 | Dr. Meera Rao   |              6 |            4.50 |
+|          2 | Prof. Kabir Sen |              3 |            4.50 |
++------------+-----------------+----------------+-----------------+
+--------------
+CALL sp_assignment_summary(1)
+--------------
+
++--------------+--------------+----------------+
+| criterion    | rating_count | average_rating |
++--------------+--------------+----------------+
+| clarity      |            6 |           4.00 |
+| engagement   |            6 |           5.00 |
+| preparedness |            6 |           4.00 |
+| helpfulness  |            6 |           5.00 |
++--------------+--------------+----------------+
+--------------
+CALL sp_course_summary(1,1)
+--------------
+
++-------------+------------------+-----------+----------------+-----------------+
+| course_code | course           | term_name | response_count | overall_average |
++-------------+------------------+-----------+----------------+-----------------+
+| CSE201      | Database Systems | Fall 2026 |              9 |            4.50 |
++-------------+------------------+-----------+----------------+-----------------+
+--------------
+SELECT fn_feedback_count(  1)
+AS responses, fn_criterion_average(  1,'clarity')
+AS clarity_average
+--------------
+
++-----------+-----------------+
+| responses | clarity_average |
++-----------+-----------------+
+|         6 |            4.00 |
++-----------+-----------------+
+--------------
+CALL sp_cursor_faculty_summaries()
+--------------
+
++---------------+----------------+-----------------+
+| faculty_name  | response_count | overall_average |
++---------------+----------------+-----------------+
+| Dr. Meera Rao |              6 |            4.50 |
++---------------+----------------+-----------------+
++-----------------+----------------+-----------------+
+| faculty_name    | response_count | overall_average |
++-----------------+----------------+-----------------+
+| Prof. Kabir Sen |              3 |            4.50 |
++-----------------+----------------+-----------------+
+--------------
+SELECT COUNT(*)
+AS before_count
+FROM feedback_audit
+WHERE feedback_id = 1
+--------------
+
++--------------+
+| before_count |
++--------------+
+|            1 |
++--------------+
+--------------
+UPDATE feedback SET comment =
+'Trigger verification'
+WHERE feedback_id = 1
+--------------
+
+--------------
+SELECT COUNT(*)
+AS after_count
+FROM feedback_audit
+WHERE feedback_id = 1
+--------------
+
++-------------+
+| after_count |
++-------------+
+|           2 |
++-------------+
+--------------
+UPDATE feedback SET comment =
+'Clear examples'
+WHERE feedback_id = 1
+--------------

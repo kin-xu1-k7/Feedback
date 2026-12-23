@@ -1,0 +1,5 @@
+Grants for feedback_reader@localhost
+GRANT USAGE ON *.* TO `feedback_reader`@`localhost`
+GRANT SELECT ON `feedback_demo`.`v_assignment_summary` TO `feedback_reader`@`localhost`
+Grants for feedback_reader@localhost
+GRANT USAGE ON *.* TO `feedback_reader`@`localhost`

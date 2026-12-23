@@ -1,0 +1,14 @@
+﻿{
+  "_status": "ILLUSTRATIVE — no NoSQL service is integrated or tested",
+  "use_case": "Store flexible feedback form metadata alongside relational feedback IDs",
+  "feedbackId": 1024,
+  "assignmentId": 12,
+  "submittedAt": "2026-10-25T14:30:00Z",
+  "responses": {
+    "clarity": 5,
+    "engagement": 4,
+    "preparedness": 5,
+    "helpfulness": 4
+  },
+  "tags": ["lecture", "examples"]
+}

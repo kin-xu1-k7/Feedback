@@ -1,0 +1,1279 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f5">
+  <title>Faculty Feedback | Manipal University Jaipur</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b24;
+      --muted: #66776f;
+      --green: #176b4a;
+      --green-dark: #10543a;
+      --mint: #e9f3ed;
+      --canvas: #f5f8f5;
+      --line: #dce6df;
+      --white: #fff;
+      --amber: #875b12;
+      --amber-bg: #fff5df;
+      --red: #9c382d;
+      --red-bg: #fff0ed;
+      --shadow: 0 12px 36px rgba(19, 48, 34, .07);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e6efe9;
+      --muted: #a6b9ae;
+      --green: #75c498;
+      --green-dark: #a2dfba;
+      --mint: #203c2e;
+      --canvas: #101914;
+      --line: #34483c;
+      --white: #1a2720;
+      --amber: #edc879;
+      --amber-bg: #3b3020;
+      --red: #f1a398;
+      --red-bg: #3c2725;
+      --shadow: 0 12px 36px rgba(0, 0, 0, .24);
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; margin: 0; background: radial-gradient(ellipse at 50% -25%, #e3f0e8 0, transparent 58%), var(--canvas); color: var(--ink); line-height: 1.55; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #8bbda2; outline-offset: 2px; }
+    .topbar { position: sticky; z-index: 2; top: 0; display: flex; min-height: 70px; align-items: center; justify-content: space-between; gap: 16px; padding: 12px max(22px, calc((100% - 1120px) / 2)); border-bottom: 1px solid rgba(220, 230, 223, .9); background: rgba(255,255,255,.93); backdrop-filter: blur(12px); }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: var(--green); color: white; font-size: 13px; font-weight: 800; letter-spacing: .03em; }
+    .brand-copy { display: grid; line-height: 1.25; }
+    .brand-copy strong { font-size: 14px; letter-spacing: -.01em; }
+    .brand-copy span { margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .public-nav, .dashboard-nav { display: flex; align-items: center; gap: 7px; }
+    .public-nav a, .dashboard-nav a { padding: 8px 11px; border-radius: 10px; color: var(--muted); font-size: 12px; font-weight: 700; text-decoration: none; transition: color .18s ease, background .18s ease, transform .18s ease; }
+    .public-nav a:hover, .dashboard-nav a:hover { transform: translateY(-1px); background: rgba(255,255,255,.72); color: var(--green-dark); }
+    .user-label { color: var(--muted); font-size: 13px; }
+    main { width: min(1120px, 100%); margin: 0 auto; padding: 48px 24px 72px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); align-items: center; gap: clamp(28px, 6vw, 76px); padding: clamp(28px, 5vw, 58px); border: 1px solid #d9e8de; border-radius: 28px; background: linear-gradient(135deg, #edf6f0 0%, #e4f0e8 100%); box-shadow: var(--shadow); }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 620px; margin: 14px 0 16px; font-size: clamp(38px, 5.2vw, 62px); line-height: 1.02; letter-spacing: -.055em; }
+    .hero-copy { max-width: 520px; margin: 0; color: #53675d; font-size: 16px; }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 25px; color: #496458; font-size: 13px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #5d9b75; box-shadow: 0 0 0 4px rgba(93,155,117,.12); }
+    .panel, .card { min-width: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: var(--shadow); }
+    .login-panel { padding: 26px; }
+    .login-panel h2, .card h2 { margin: 0; font-size: 21px; letter-spacing: -.025em; }
+    .subtle { margin: 7px 0 20px; color: var(--muted); font-size: 14px; }
+    label { display: block; margin: 15px 0 6px; color: #344c40; font-size: 13px; font-weight: 700; }
+    input, select, textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #cbd8cf; border-radius: 10px; background: #fff; color: var(--ink); }
+    textarea { min-height: 84px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: #98a69e; }
+    .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border: 1px solid transparent; border-radius: 10px; background: var(--green); color: #fff; font-size: 14px; font-weight: 750; transition: background .16s ease, transform .16s ease; }
+    .button:hover { transform: translateY(-1px); background: var(--green-dark); }
+    .button:disabled { cursor: wait; opacity: .68; transform: none; }
+    .button-secondary { border-color: var(--line); background: #fff; color: var(--green); }
+    .button-secondary:hover { background: #f2f7f3; }
+    .button-full { width: 100%; margin-top: 19px; }
+    .demo-hint { margin: 17px 0 0; padding-top: 14px; border-top: 1px solid #edf1ee; color: var(--muted); font-size: 12px; }
+    .demo-hint code { color: #42574b; font-family: inherit; font-weight: 700; }
+    .dashboard { margin-top: 34px; }
+    .welcome { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; padding: 25px 28px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow); }
+    .welcome h1 { margin: 5px 0 0; font-size: clamp(25px, 3vw, 34px); letter-spacing: -.04em; }
+    .welcome p { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+    .role-tag { display: inline-flex; align-items: center; min-height: 25px; padding: 4px 9px; border-radius: 999px; background: var(--mint); color: var(--green-dark); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .card { padding: 22px; }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .card h3 { margin: 0; font-size: 17px; letter-spacing: -.02em; }
+    .course-code { margin-bottom: 5px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .faculty-line { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .status { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; background: #eef5f0; color: var(--green-dark); font-size: 11px; font-weight: 750; }
+    .status::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ""; }
+    .status-pending { background: var(--amber-bg); color: var(--amber); }
+    .status-muted { background: #f1f3f2; color: #64736b; }
+    .term-line { margin: -7px 0 13px; color: var(--muted); font-size: 12px; }
+    .rating-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+    .rating-grid label { margin-top: 10px; }
+    .comment-label { margin-top: 12px; }
+    .card .button-full { margin-top: 14px; }
+    .notice { margin: 17px 0 0; padding: 12px 14px; border: 1px solid #cfe3d5; border-radius: 11px; background: var(--mint); color: var(--green-dark); font-size: 13px; }
+    .notice-error { border-color: #f0d0ca; background: var(--red-bg); color: var(--red); }
+    .notice:empty { display: none; }
+    .empty-state, .loading-state { grid-column: 1 / -1; padding: 28px; border: 1px dashed #cbd8cf; border-radius: 16px; color: var(--muted); text-align: center; }
+    .empty-state strong { display: block; margin-bottom: 4px; color: var(--ink); }
+    .analytics-title { margin: 0 0 17px; font-size: 14px; font-weight: 750; }
+    .analytics-stats { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 15px 0 14px; padding: 13px 0; border-top: 1px solid #edf1ee; border-bottom: 1px solid #edf1ee; color: var(--muted); font-size: 12px; }
+    .analytics-stats strong { color: var(--ink); font-size: 14px; }
+    .overall { display: flex; align-items: baseline; gap: 7px; margin: 12px 0; }
+    .overall strong { color: var(--green-dark); font-size: 30px; line-height: 1; letter-spacing: -.05em; }
+    .overall span { color: var(--muted); font-size: 12px; }
+    .metric { display: grid; grid-template-columns: 112px 1fr 32px; align-items: center; gap: 9px; margin-top: 11px; color: #53675d; font-size: 12px; }
+    .metric strong { color: var(--ink); text-align: right; font-size: 12px; }
+    .track { height: 7px; overflow: hidden; border-radius: 99px; background: #e9efeb; }
+    .fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #68a780, var(--green)); }
+    .threshold { margin-top: 12px; padding: 11px 12px; border-radius: 10px; background: var(--amber-bg); color: #775516; font-size: 12px; }
+    .management { margin-bottom: 16px; }
+    .course-list { display: grid; gap: 0; margin: 4px 0 0; padding: 0; list-style: none; }
+    .course-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #edf1ee; font-size: 13px; }
+    .course-list li strong { color: var(--green-dark); font-size: 11px; letter-spacing: .04em; }
+    .hide { display: none !important; }
+    .small { color: var(--muted); font-size: 12px; }
+    /* Soft glass surfaces and ambient color keep the interface light and readable. */
+    body { position: relative; isolation: isolate; overflow-x: hidden; background: linear-gradient(135deg, #f2f8f4 0%, #eef4f7 48%, #f7f5f0 100%); }
+    body::before, body::after { position: fixed; z-index: -1; width: 360px; height: 360px; border-radius: 50%; filter: blur(2px); pointer-events: none; content: ""; }
+    body::before { top: 10%; left: -170px; background: radial-gradient(circle, rgba(104, 183, 145, .25), rgba(104, 183, 145, 0) 70%); }
+    body::after { right: -150px; bottom: 2%; background: radial-gradient(circle, rgba(137, 174, 207, .23), rgba(137, 174, 207, 0) 70%); }
+    .topbar { border-bottom-color: rgba(255,255,255,.68); background: rgba(249, 253, 250, .72); box-shadow: 0 8px 28px rgba(31, 65, 48, .045); backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%); }
+    .brand-mark { border: 1px solid rgba(255,255,255,.25); background: linear-gradient(145deg, #25845c, #10543a); box-shadow: 0 7px 18px rgba(23,107,74,.2); }
+    .hero { position: relative; overflow: hidden; border-color: rgba(255,255,255,.84); background: linear-gradient(125deg, rgba(225,245,233,.78), rgba(229,241,248,.72) 55%, rgba(246,246,235,.75)); box-shadow: 0 24px 70px rgba(35, 76, 54, .11), inset 0 1px 0 rgba(255,255,255,.85); }
+    .landing-section { margin-top: 76px; scroll-margin-top: 100px; }
+    .section-heading { max-width: 620px; margin: 0 auto 26px; text-align: center; }
+    .section-heading h2 { margin: 8px 0; font-size: clamp(25px, 3vw, 34px); letter-spacing: -.04em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+    .capability-grid, .role-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+    .landing-tile { min-height: 165px; padding: 20px; border: 1px solid rgba(255,255,255,.84); border-radius: 17px; background: rgba(255,255,255,.58); box-shadow: 0 12px 32px rgba(32,65,48,.055), inset 0 1px 0 rgba(255,255,255,.8); backdrop-filter: blur(12px); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .landing-tile:hover { transform: translateY(-4px); border-color: rgba(117,174,140,.45); box-shadow: 0 18px 40px rgba(32,65,48,.1); }
+    .tile-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: linear-gradient(145deg, #e1f2e7, #e7f0f4); color: var(--green-dark); }
+    .tile-icon svg { width: 19px; height: 19px; stroke: currentColor; }
+    .landing-tile h3 { margin: 14px 0 5px; font-size: 14px; }
+    .landing-tile p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.82); border-radius: 19px; background: rgba(255,255,255,.54); box-shadow: var(--shadow); }
+    .flow-step { position: relative; padding: 24px 21px; }
+    .flow-step + .flow-step { border-left: 1px solid rgba(220,230,223,.85); }
+    .flow-step b { color: #78a88a; font-size: 11px; letter-spacing: .13em; }
+    .flow-step h3 { margin: 9px 0 5px; font-size: 14px; }
+    .flow-step p { margin: 0; color: var(--muted); font-size: 12px; }
+    .landing-cta { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 28px; border: 1px solid rgba(255,255,255,.78); border-radius: 21px; background: linear-gradient(120deg, rgba(221,241,228,.72), rgba(230,241,247,.72)); box-shadow: var(--shadow); }
+    .landing-cta h2 { margin: 0; font-size: 22px; letter-spacing: -.035em; }
+    .landing-cta p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .site-footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 58px; padding-top: 18px; border-top: 1px solid rgba(210,224,215,.8); color: var(--muted); font-size: 11px; }
+    .reveal { opacity: 1; transform: none; }
+    .motion-ready .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .analytics-area { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 16px; scroll-margin-top: 88px; }
+    .analytics-area > .metric-strip, .analytics-area > .filter-bar, .analytics-area > .analytics-chart, .analytics-area > .empty-state { grid-column: 1 / -1; }
+    .metric-strip { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+    .metric-tile { padding: 16px 18px; border: 1px solid rgba(255,255,255,.84); border-radius: 15px; background: rgba(255,255,255,.58); box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+    .metric-tile span { display: block; color: var(--muted); font-size: 11px; }
+    .metric-tile strong { display: block; margin-top: 5px; color: var(--ink); font-size: 25px; line-height: 1; letter-spacing: -.04em; }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.72); }
+    .filter-bar label { min-width: 145px; flex: 1; margin: 0; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+    .filter-bar select { display: block; min-height: 38px; margin-top: 5px; font-size: 12px; }
+    .filter-reset { min-height: 38px; padding: 7px 12px; }
+    .role-tag.role-faculty { background: #e9eef9; color: #3e5788; }
+    .role-tag.role-coordinator { background: #f4efe1; color: #80621f; }
+    .role-tag.role-administrator { background: #eee9f6; color: #60468a; }
+    .hero::after { position: absolute; top: -130px; right: 22%; width: 270px; height: 270px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(255,255,255,.11); pointer-events: none; content: ""; }
+    .panel, .card, .welcome { border-color: rgba(255,255,255,.86); background: rgba(255,255,255,.67); box-shadow: 0 14px 42px rgba(32, 65, 48, .075), inset 0 1px 0 rgba(255,255,255,.85); backdrop-filter: blur(16px) saturate(135%); -webkit-backdrop-filter: blur(16px) saturate(135%); }
+    .card, .welcome, .login-panel { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .card:hover, .welcome:hover, .login-panel:hover { transform: translateY(-3px); border-color: rgba(117,174,140,.42); box-shadow: 0 20px 48px rgba(32, 65, 48, .12), inset 0 1px 0 rgba(255,255,255,.92); }
+    input, select, textarea { border-color: rgba(150,174,158,.48); background: rgba(255,255,255,.78); transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+    input:hover, select:hover, textarea:hover { border-color: rgba(72,139,101,.62); background: rgba(255,255,255,.93); }
+    input:focus, select:focus, textarea:focus { border-color: #69a982; background: #fff; box-shadow: 0 0 0 4px rgba(105,169,130,.13); }
+    .button { background: linear-gradient(135deg, #218054, #145d40); box-shadow: 0 6px 16px rgba(23,107,74,.18); transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+    .button:hover { transform: translateY(-2px); background: linear-gradient(135deg, #279261, #176b4a); box-shadow: 0 10px 22px rgba(23,107,74,.24); filter: saturate(1.08); }
+    .button:active { transform: translateY(0); box-shadow: 0 3px 9px rgba(23,107,74,.17); }
+    .button-secondary { border-color: rgba(147,177,156,.48); background: rgba(255,255,255,.56); box-shadow: none; }
+    .button-secondary:hover { background: rgba(255,255,255,.9); box-shadow: 0 6px 16px rgba(23,107,74,.1); }
+    .role-tag, .status { box-shadow: inset 0 1px 0 rgba(255,255,255,.72); }
+    .track { background: rgba(217,230,221,.8); }
+    .fill { box-shadow: 0 0 12px rgba(36,130,82,.24); }
+    .analytics-chart { grid-column: 1 / -1; padding: 24px; }
+    .chart-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .chart-heading h2 { margin: 0; font-size: 17px; }
+    .chart-heading span { color: var(--muted); font-size: 12px; }
+    .chart-row { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(150px, 2fr) minmax(104px, .8fr); align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(220,230,223,.72); }
+    .chart-label strong, .chart-label span { display: block; }
+    .chart-label strong { overflow: hidden; color: var(--ink); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+    .chart-label span { margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .chart-track { position: relative; height: 14px; overflow: visible; border-radius: 99px; background: rgba(226,235,229,.72); }
+    .chart-track::after { position: absolute; top: -4px; bottom: -4px; left: var(--threshold-position); border-left: 1px dashed rgba(129,93,23,.78); content: ""; }
+    .chart-bar { position: relative; z-index: 1; height: 100%; min-width: 3px; border-radius: inherit; background: linear-gradient(90deg, #78ba91, #176b4a); box-shadow: 0 2px 9px rgba(23,107,74,.2); transition: width .55s cubic-bezier(.2,.8,.2,1), filter .18s ease, transform .18s ease; transform-origin: left; }
+    .chart-row:hover .chart-bar { filter: saturate(1.2) brightness(1.04); transform: scaleY(1.2); }
+    .chart-row.is-suppressed .chart-bar { background: linear-gradient(90deg, #efcf8d, #bf8a2e); box-shadow: 0 2px 9px rgba(163,116,34,.15); }
+    .chart-value { color: var(--muted); font-size: 11px; text-align: right; }
+    .chart-value strong { display: block; color: var(--ink); font-size: 13px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 14px; color: var(--muted); font-size: 11px; }
+    .chart-legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; background: #258054; }
+    .legend-dot.pending { background: #bf8a2e; }
+    .hero-visual { position: relative; width: min(100%, 365px); height: 108px; margin-top: 23px; overflow: hidden; border: 1px solid rgba(255,255,255,.68); border-radius: 20px; background: linear-gradient(115deg, rgba(255,255,255,.46), rgba(255,255,255,.16)); box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 10px 28px rgba(53,94,68,.07); }
+    .hero-visual svg { width: 100%; height: 100%; }
+    .hero-visual .visual-wave { stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw-wave 2s .2s ease forwards; }
+    .hero-visual .visual-pulse { transform-box: fill-box; transform-origin: center; animation: pulse-dot 2.7s ease-in-out infinite; }
+    @keyframes draw-wave { to { stroke-dashoffset: 0; } }
+    @keyframes pulse-dot { 50% { transform: scale(1.2); opacity: .65; } }
+    .student-progress { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 7px 18px; padding: 18px 22px; }
+    .student-progress h2 { margin: 0; font-size: 15px; }
+    .student-progress p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .student-progress progress { grid-column: 1; width: 100%; height: 10px; overflow: hidden; appearance: none; border: 0; border-radius: 99px; background: rgba(226,235,229,.8); }
+    .student-progress progress::-webkit-progress-bar { border-radius: 99px; background: rgba(226,235,229,.8); }
+    .student-progress progress::-webkit-progress-value { border-radius: 99px; background: linear-gradient(90deg, #71b88d, #176b4a); transition: width .55s ease; }
+    .student-progress progress::-moz-progress-bar { border-radius: 99px; background: linear-gradient(90deg, #71b88d, #176b4a); }
+    .progress-count { grid-column: 2; grid-row: 1 / span 2; color: var(--green-dark); font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .progress-summary { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: 10px; color: var(--green-dark); font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .completion-ring { width: 48px; height: 48px; flex: 0 0 auto; }
+    .completion-ring circle { fill: none; stroke-width: 4; }
+    .completion-ring .ring-track { stroke: rgba(208,225,213,.85); }
+    .completion-ring .ring-value { stroke: #218054; stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; transition: stroke-dashoffset .55s ease; }
+    .completion-ring text { fill: var(--green-dark); font-size: 9px; font-weight: 800; text-anchor: middle; }
+    .analytics-results { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    .performance-chart, .coverage-card, .cycle-card, .insight-card { min-width: 0; }
+    .performance-chart { grid-column: 1 / -1; }
+    .chart-subtitle { margin: -9px 0 15px; color: var(--muted); font-size: 11px; }
+    .trend-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:10px; }
+    .trend-head .analytics-title { margin:0 0 6px; }
+    .trend-period { color:var(--muted); font-size:10px; white-space:nowrap; }
+    .trend-stats { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; }
+    .trend-stat { display:flex; align-items:center; gap:10px; min-width:150px; padding:9px 12px; border:1px solid rgba(220,230,223,.86); border-radius:12px; background:rgba(249,251,249,.78); }
+    .trend-dot { width:8px; height:8px; flex:0 0 auto; border-radius:50%; box-shadow:0 0 0 4px rgba(33,126,80,.1); }
+    .trend-stat-copy { min-width:0; flex:1; }
+    .trend-stat-copy span { display:block; overflow:hidden; color:var(--muted); font-size:10px; text-overflow:ellipsis; white-space:nowrap; }
+    .trend-stat-copy strong { display:block; margin-top:1px; color:var(--ink); font-size:14px; }
+    .trend-change { color:var(--green-dark); font-size:10px; font-weight:800; white-space:nowrap; }
+    .trend-change.flat { color:var(--muted); }
+    .trend-plot { display:block; width:100%; height:auto; min-height:200px; margin-top:5px; overflow:visible; }
+    .trend-grid { stroke:#e6ede8; stroke-width:1; }
+    .trend-axis { fill:#78877e; font:11px ui-sans-serif,system-ui,sans-serif; }
+    .trend-line { fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 2px 3px rgba(23,107,74,.16)); }
+    .trend-area { opacity:.09; }
+    .trend-point { stroke:#fff; stroke-width:2.5; transition:r .15s ease,filter .15s ease; }
+    .trend-point:hover { r:7; filter:drop-shadow(0 1px 4px rgba(23,107,74,.35)); }
+    .trend-point:focus { outline:none; stroke:#173f2c; stroke-width:4; }
+    .trend-volume { fill:#b9d7c3; opacity:.75; }
+    .trend-volume-label { fill:#63756a; font:10px ui-sans-serif,system-ui,sans-serif; }
+    .trend-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:4px; color:var(--muted); font-size:10px; }
+    .trend-note { margin:9px 0 0; color:var(--muted); font-size:10px; }
+    .trend-key { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; color:var(--muted); font-size:10px; }
+    .trend-key span { display:inline-flex; align-items:center; gap:6px; }
+    .trend-key i { display:inline-block; width:14px; height:3px; border-radius:4px; background:var(--key-color,#168052); }
+    .trend-key i.volume-key { width:8px; height:8px; border-radius:2px; background:#9fc7ad; }
+    .chart-table { margin-top:12px; border-top:1px solid var(--line); padding-top:8px; }
+    .chart-table summary { width:max-content; cursor:pointer; color:var(--green-dark); font-size:11px; font-weight:750; }
+    .chart-table-wrap { max-width:100%; overflow-x:auto; }
+    .chart-table table { width:100%; margin-top:8px; border-collapse:collapse; font-size:11px; }
+    .chart-table th,.chart-table td { padding:7px 8px; border-bottom:1px solid #e7eee9; text-align:left; }
+    .chart-table th { color:var(--muted); font-size:10px; }
+    .chart-select { min-width:160px; min-height:36px; padding:6px 10px; font-size:12px; }
+    .course-compare-card h2,.criterion-trend-card h2 { margin:0; font-size:16px; }
+    .compare-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .compare-rows { display:grid; gap:10px; margin-top:14px; }
+    .compare-row { display:grid; grid-template-columns:minmax(100px,1fr) minmax(90px,1.5fr) 48px; align-items:center; gap:9px; }
+    .compare-row strong { overflow:hidden; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+    .compare-track { height:9px; overflow:hidden; border-radius:9px; background:#e8efea; }
+    .compare-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg,#8bc49d,#176b4a); }
+    .compare-score { color:var(--green-dark); font-size:11px; font-weight:800; text-align:right; }
+    .tour-trigger { min-height:36px; padding:7px 11px; font-size:11px; }
+    .tour-highlight { position:relative !important; z-index:90 !important; outline:3px solid #81b995 !important; outline-offset:4px; box-shadow:0 0 0 8px rgba(36,128,80,.15),0 18px 42px rgba(20,66,40,.17) !important; }
+    .tour-backdrop { position:fixed; z-index:80; inset:0; background:rgba(18,38,27,.16); }
+    .tour-panel { position:fixed; z-index:100; right:22px; bottom:22px; width:min(390px,calc(100vw - 28px)); padding:20px; border:1px solid rgba(255,255,255,.92); border-radius:18px; background:rgba(255,255,255,.97); box-shadow:0 22px 70px rgba(17,46,29,.24); backdrop-filter:blur(18px); }
+    .tour-panel h2 { margin:5px 0 6px; font-size:18px; }
+    .tour-panel p { margin:0; color:var(--muted); font-size:13px; }
+    .tour-meta,.tour-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .tour-meta { color:var(--muted); font-size:10px; font-weight:700; }
+    .tour-actions { margin-top:16px; }
+    .tour-actions button { min-height:38px; }
+    .tour-actions .tour-exit { margin-right:auto; border:0; background:transparent; color:var(--muted); font-size:11px; }
+    @media (max-width:760px) { .dashboard-nav { flex-wrap:wrap; justify-content:flex-start; } }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .coverage-card h2, .cycle-card h2, .insight-card h2 { margin: 0; font-size: 16px; }
+    .coverage-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(155px,1fr)); gap: 9px; margin-top: 14px; }
+    .coverage-tile { min-width: 0; padding: 12px; border: 1px solid rgba(222,231,225,.9); border-radius: 12px; background: rgba(249,251,249,.78); transition: transform .18s ease, box-shadow .18s ease; }
+    .coverage-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(30,67,45,.08); }
+    .coverage-tile.ready { border-color: rgba(110,170,130,.35); background: linear-gradient(145deg,rgba(236,247,239,.9),rgba(255,255,255,.88)); }
+    .coverage-tile.low { border-color: rgba(202,163,91,.36); background: linear-gradient(145deg,rgba(255,248,230,.88),rgba(255,255,255,.86)); }
+    .coverage-tile strong, .coverage-tile span { display: block; }
+    .coverage-tile strong { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .coverage-tile span { margin-top: 5px; color: var(--muted); font-size: 10px; }
+    .cycle-list { display: grid; gap: 0; margin-top: 8px; }
+    .cycle-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 11px 0; border-top: 1px solid rgba(220,230,223,.75); }
+    .cycle-row strong, .cycle-row span { display: block; }
+    .cycle-row strong { font-size: 12px; }
+    .cycle-row span { margin-top: 2px; color: var(--muted); font-size: 10px; }
+    .cycle-status { padding: 5px 8px; border-radius: 99px; background: #e9f3ed; color: var(--green-dark); font-size: 10px; font-weight: 800; }
+    .cycle-status.upcoming { background: #eaf0fa; color: #3e5788; }
+    .cycle-status.closed { background: #f1f3f2; color: #64736b; }
+    .insight-card { background: linear-gradient(135deg,rgba(239,247,241,.92),rgba(247,249,251,.9)); }
+    .insight-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .insight-pair > div { padding: 13px; border-radius: 12px; background: rgba(255,255,255,.8); }
+    .insight-pair span { display: block; color: var(--muted); font-size: 10px; }
+    .insight-pair strong { display: block; margin-top: 5px; font-size: 13px; }
+    .export-button { min-height: 38px; padding: 8px 12px; }
+    .button-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    @media (max-width: 760px) {
+      main { padding: 28px 16px 48px; }
+      .topbar { min-height: 62px; padding: 10px 16px; }
+      .public-nav { gap: 0; }
+      .public-nav a { padding: 7px; font-size: 11px; }
+      .hero { grid-template-columns: 1fr; gap: 25px; padding: 25px; border-radius: 20px; }
+      .hero-copy { font-size: 15px; }
+      .grid { grid-template-columns: 1fr; }
+      .welcome { align-items: flex-start; padding: 20px; }
+      .card { padding: 19px; }
+      .chart-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+      .chart-track { grid-column: 1 / -1; grid-row: 2; }
+      .chart-value { grid-column: 2; grid-row: 1; }
+      .capability-grid, .role-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .flow { grid-template-columns: repeat(2,1fr); }
+      .flow-step:nth-child(3) { border-left: 0; border-top: 1px solid rgba(220,230,223,.85); }
+      .flow-step:nth-child(4) { border-top: 1px solid rgba(220,230,223,.85); }
+      .metric-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .analytics-area { grid-template-columns: 1fr; }
+      .analytics-results { grid-template-columns: 1fr; }
+      .trend-head { display:block; }
+      .trend-period { display:block; margin-top:-7px; }
+      .trend-plot { min-height:160px; }
+      .compare-row { grid-template-columns:minmax(86px,1fr) minmax(60px,1.2fr) 42px; gap:7px; }
+      .insight-pair { grid-template-columns: 1fr; }
+      .student-progress { padding: 16px; }
+    }
+    @media (max-width: 430px) {
+      .brand-copy strong { max-width: 160px; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+      .brand-copy span { display: none; }
+      .user-label { display: none; }
+      .public-nav a:not(:last-child) { display: none; }
+      .rating-grid { grid-template-columns: 1fr; }
+      .metric { grid-template-columns: 96px 1fr 30px; }
+      .welcome { display: block; }
+      .welcome .role-tag { margin-bottom: 7px; }
+      .capability-grid, .role-grid { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .flow-step + .flow-step { border-top: 1px solid rgba(220,230,223,.85); border-left: 0; }
+      .landing-cta { align-items: flex-start; flex-direction: column; }
+      .site-footer { flex-direction: column; }
+      .metric-strip { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body.signed-in #publicNav, body.signed-in #landing, body.signed-in .landing-section, body.signed-in .site-footer { display: none !important; }
+    :root[data-theme="dark"] body { background: linear-gradient(135deg, #111b15 0%, #141e25 48%, #1c1b16 100%); }
+    :root[data-theme="dark"] .topbar { border-bottom-color: rgba(75, 101, 84, .7); background: rgba(21, 33, 26, .84); }
+    :root[data-theme="dark"] .hero { border-color: rgba(88, 122, 99, .58); background: linear-gradient(125deg, rgba(30, 57, 40, .94), rgba(31, 48, 57, .92) 55%, rgba(50, 46, 31, .9)); }
+    :root[data-theme="dark"] .hero-copy, :root[data-theme="dark"] .hero-note, :root[data-theme="dark"] label { color: #c0d0c6; }
+    :root[data-theme="dark"] .panel, :root[data-theme="dark"] .card, :root[data-theme="dark"] .welcome { border-color: rgba(83, 107, 91, .75); background: rgba(27, 41, 32, .9); box-shadow: 0 14px 42px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(188, 219, 198, .04); }
+    :root[data-theme="dark"] .landing-tile, :root[data-theme="dark"] .metric-tile, :root[data-theme="dark"] .flow, :root[data-theme="dark"] .landing-cta { border-color: rgba(83, 107, 91, .72); background: rgba(28, 42, 33, .82); }
+    :root[data-theme="dark"] .tile-icon { background: #294333; color: #a2dfba; }
+    :root[data-theme="dark"] .flow-step + .flow-step, :root[data-theme="dark"] .flow-step:nth-child(3), :root[data-theme="dark"] .flow-step:nth-child(4) { border-color: rgba(83, 107, 91, .65); }
+    :root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { border-color: #506657; background: rgba(17, 28, 21, .94); color: var(--ink); }
+    :root[data-theme="dark"] input:hover, :root[data-theme="dark"] select:hover, :root[data-theme="dark"] textarea:hover, :root[data-theme="dark"] input:focus, :root[data-theme="dark"] select:focus, :root[data-theme="dark"] textarea:focus { background: #17251c; }
+    :root[data-theme="dark"] .button-secondary { border-color: #506657; background: #24362a; color: #b7e5c7; }
+    :root[data-theme="dark"] .button-secondary:hover { background: #304837; }
+    :root[data-theme="dark"] .demo-hint, :root[data-theme="dark"] .analytics-stats, :root[data-theme="dark"] .course-list li, :root[data-theme="dark"] .chart-row, :root[data-theme="dark"] .chart-table th, :root[data-theme="dark"] .chart-table td, :root[data-theme="dark"] .cycle-row { border-color: #34483c; }
+    :root[data-theme="dark"] .demo-hint code, :root[data-theme="dark"] .metric, :root[data-theme="dark"] .threshold { color: #c3d2c8; }
+    :root[data-theme="dark"] .status { background: #243b2d; color: #a2dfba; }
+    :root[data-theme="dark"] .status-pending, :root[data-theme="dark"] .threshold { background: #3b3020; color: #edc879; }
+    :root[data-theme="dark"] .status-muted, :root[data-theme="dark"] .cycle-status.closed { background: #303b34; color: #c0cec5; }
+    :root[data-theme="dark"] .role-tag.role-faculty, :root[data-theme="dark"] .cycle-status.upcoming { background: #27354c; color: #b3c8f3; }
+    :root[data-theme="dark"] .role-tag.role-coordinator { background: #3b3425; color: #edcf87; }
+    :root[data-theme="dark"] .role-tag.role-administrator { background: #352b45; color: #cfb5f2; }
+    :root[data-theme="dark"] .track, :root[data-theme="dark"] .chart-track, :root[data-theme="dark"] .compare-track, :root[data-theme="dark"] .student-progress progress, :root[data-theme="dark"] .student-progress progress::-webkit-progress-bar { background: #34483c; }
+    :root[data-theme="dark"] .trend-stat, :root[data-theme="dark"] .coverage-tile { border-color: #3b5143; background: rgba(30, 46, 35, .9); }
+    :root[data-theme="dark"] .coverage-tile.ready { background: linear-gradient(145deg, #233c2d, #1a2a20); }
+    :root[data-theme="dark"] .coverage-tile.low { background: linear-gradient(145deg, #40351f, #28291f); }
+    :root[data-theme="dark"] .insight-card { background: linear-gradient(135deg, #20382a, #202b32); }
+    :root[data-theme="dark"] .insight-pair > div { background: rgba(17, 29, 21, .82); }
+    :root[data-theme="dark"] .chart-table th, :root[data-theme="dark"] .chart-table td { color: var(--ink); }
+    :root[data-theme="dark"] .trend-grid { stroke: #3b5143; }
+    :root[data-theme="dark"] .trend-axis, :root[data-theme="dark"] .trend-volume-label { fill: #a6b9ae; }
+    :root[data-theme="dark"] .trend-point { stroke: #1a2720; }
+    :root[data-theme="dark"] .trend-point:focus { stroke: #d4f3df; }
+    :root[data-theme="dark"] .trend-volume { fill: #41614b; }
+    :root[data-theme="dark"] .tour-panel { border-color: #506657; background: rgba(27, 41, 32, .98); color: var(--ink); }
+    :root[data-theme="dark"] .empty-state, :root[data-theme="dark"] .loading-state { border-color: #506657; }
+    :root[data-theme="dark"] .filter-bar { border-color: #3b5143; background: rgba(27, 41, 32, .9); }
+    :root[data-theme="dark"] .public-nav a:hover, :root[data-theme="dark"] .dashboard-nav a:hover { background: rgba(145, 196, 159, .12); color: #b7e5c7; }
+    .theme-toggle { min-height: 38px; padding: 7px 11px; white-space: nowrap; }
+    .theme-toggle::before { content: "☾"; }
+    :root[data-theme="dark"] .theme-toggle::before { content: "☀"; }
+    @media (max-width: 430px) { .theme-toggle { width: 38px; padding: 7px; overflow: hidden; font-size: 0; } .theme-toggle::before { font-size: 16px; } }
+  </style>
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('feedback-theme') === 'dark' ? 'dark' : 'light'; } catch {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Feedback portal home">
+      <span class="brand-mark" aria-hidden="true">MUJ</span>
+      <span class="brand-copy"><strong>Feedback &amp; Teaching Insights</strong><span>Manipal University Jaipur · Academic demonstration</span></span>
+    </a>
+    <nav id="publicNav" class="public-nav" aria-label="Main navigation"><a href="#capabilities">Platform</a><a href="#workflow">How it works</a><a href="#roles">Roles</a></nav>
+    <div class="topbar-right"><span id="userLabel" class="user-label"></span><button id="themeToggle" class="button button-secondary theme-toggle" type="button" aria-pressed="false">Dark mode</button><button id="logout" class="button button-secondary hide" type="button">Sign out</button></div>
+  </header>
+  <main>
+    <section id="landing" class="hero" aria-labelledby="heroTitle">
+      <div>
+        <div class="eyebrow">Student feedback · Faculty insights</div>
+        <h1 id="heroTitle">Better teaching starts with listening.</h1>
+        <p class="hero-copy">A focused academic feedback system for confidential course responses and thoughtful, evidence-based teaching reflection.</p>
+        <div class="hero-note"><span class="dot" aria-hidden="true"></span>Fictional demonstration data · Secure role-based access</div>
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 400 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="337" cy="30" r="49" fill="#D7EBDD" fill-opacity=".48"/><circle cx="44" cy="130" r="57" fill="#DCEAF0" fill-opacity=".5"/>
+            <rect x="30" y="26" width="110" height="84" rx="16" fill="white" fill-opacity=".7" stroke="white"/>
+            <rect x="49" y="45" width="46" height="7" rx="3.5" fill="#7FAF8D"/><rect x="49" y="60" width="66" height="5" rx="2.5" fill="#DAE8DE"/><rect x="49" y="71" width="54" height="5" rx="2.5" fill="#DAE8DE"/>
+            <circle cx="114" cy="92" r="10" fill="#E8F4EC"/><path d="m110 92 3 3 6-7" stroke="#28784F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="visual-wave" d="M158 91c18 0 17-33 35-33 18 0 17 49 35 49 17 0 17-39 34-39 17 0 17 18 34 18" stroke="#3A8B61" stroke-width="3" stroke-linecap="round"/>
+            <circle class="visual-pulse" cx="263" cy="68" r="5" fill="#7BB88C"/><rect x="313" y="85" width="12" height="28" rx="6" fill="#A7CFB1"/><rect x="332" y="67" width="12" height="46" rx="6" fill="#67A97F"/><rect x="351" y="47" width="12" height="66" rx="6" fill="#28784F"/>
+            <path d="M310 119h58" stroke="#BFD7C6" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <a class="button button-secondary" style="margin-top:15px" href="#capabilities">Explore the platform <span aria-hidden="true">↓</span></a>
+      </div>
+      <section id="login" class="panel login-panel" aria-labelledby="loginTitle">
+        <div class="eyebrow">Demo portal</div>
+        <h2 id="loginTitle" style="margin-top:7px">Welcome back</h2>
+        <p class="subtle">Sign in with your assigned demonstration account.</p>
+        <form id="loginForm">
+          <label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="username" placeholder="student@demo.local" required>
+          <label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" required>
+          <button class="button button-full" type="submit">Sign in</button>
+        </form>
+        <p class="demo-hint">Development demo password: <code>DemoPass!26</code></p>
+        <div id="loginMsg" role="status" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section id="capabilities" class="landing-section reveal">
+      <div class="section-heading"><div class="eyebrow">A thoughtful feedback loop</div><h2>Clear feedback. Useful insight.</h2><p>One focused workspace for collecting course feedback and reviewing protected, aggregate results.</p></div>
+      <div class="capability-grid">
+        <article class="landing-tile"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 3h10a2 2 0 0 1 2 2v16l-7-4-7 4V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h6"/></svg></span><h3>Structured responses</h3><p>Rate four clear teaching criteria and add an optional constructive comment.</p></article>
+        <article class="landing-tile"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19V5m0 14h17"/><path d="M8 15v-4m5 4V7m5 8V9" stroke-linecap="round"/></svg></span><h3>Readable analytics</h3><p>Review assignment-level response counts and criterion averages from stored feedback.</p></article>
+        <article class="landing-tile"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Privacy-aware views</h3><p>Faculty analytics use aggregated results and suppress averages below the response minimum.</p></article>
+        <article class="landing-tile"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></span><h3>One simple workflow</h3><p>Students respond, faculty reflect, and coordinators manage the course reference list.</p></article>
+      </div>
+    </section>
+
+    <section id="workflow" class="landing-section reveal">
+      <div class="section-heading"><div class="eyebrow">Designed for a clear process</div><h2>From response to reflection</h2><p>Each step uses the same course and term records, so feedback stays connected to its teaching assignment.</p></div>
+      <div class="flow"><article class="flow-step"><b>01 · RESPOND</b><h3>Student shares feedback</h3><p>Complete eligible course tasks with four ratings and an optional note.</p></article><article class="flow-step"><b>02 · PROTECT</b><h3>Database validates</h3><p>Role rules, date windows, rating constraints, and duplicate prevention apply.</p></article><article class="flow-step"><b>03 · SUMMARIZE</b><h3>Results are aggregated</h3><p>Responses become course-level counts and averages when the threshold is met.</p></article><article class="flow-step"><b>04 · REFLECT</b><h3>Faculty reviews insights</h3><p>Faculty sees their own assignment summaries without student identities.</p></article></div>
+    </section>
+
+    <section id="roles" class="landing-section reveal">
+      <div class="section-heading"><div class="eyebrow">Purpose-built access</div><h2>The right view for each role</h2><p>Role-specific screens show the tasks and aggregate information available to that account.</p></div>
+      <div class="role-grid">
+        <article class="landing-tile"><span class="role-tag">Student</span><h3>My feedback tasks</h3><p>Track open tasks and submit or edit your course responses during the feedback window.</p></article>
+        <article class="landing-tile"><span class="role-tag role-faculty">Faculty</span><h3>Teaching insights</h3><p>View response counts and criterion averages for your own assigned courses.</p></article>
+        <article class="landing-tile"><span class="role-tag role-coordinator">Coordinator</span><h3>Programme overview</h3><p>Review assignment summaries and maintain course reference records.</p></article>
+        <article class="landing-tile"><span class="role-tag role-administrator">Administrator</span><h3>System overview</h3><p>Review aggregate feedback across assignments and access course reference management.</p></article>
+      </div>
+    </section>
+
+    <section class="landing-section landing-cta reveal"><div><h2>Ready to continue?</h2><p>Sign in with your assigned demonstration account to open your role-specific workspace.</p></div><a class="button" href="#login">Sign in to the portal <span aria-hidden="true">→</span></a></section>
+    <footer class="site-footer"><span>Feedback &amp; Teaching Insights · Academic demonstration</span><span>Fictional sample data · Local university project</span></footer>
+
+    <section id="dashboard" class="dashboard hide" aria-live="polite">
+      <div class="welcome">
+        <div><span id="role" class="role-tag"></span><h1 id="welcome"></h1><p id="intro"></p></div>
+        <nav id="dashboardNav" class="dashboard-nav" aria-label="Dashboard sections"></nav>
+      </div>
+      <div id="content" class="grid"></div>
+      <div id="notice" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+  <script>
+    let csrf = '';
+    let user = null;
+
+    function setTheme(theme) {
+      const dark = theme === 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      const toggle = document.getElementById('themeToggle');
+      toggle.textContent = dark ? 'Light mode' : 'Dark mode';
+      toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+      toggle.setAttribute('aria-pressed', String(dark));
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#101914' : '#f5f8f5';
+      try { localStorage.setItem('feedback-theme', dark ? 'dark' : 'light'); } catch {}
+    }
+    setTheme(document.documentElement.dataset.theme);
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    async function api(url, options = {}) {
+      let response;
+      try {
+        response = await fetch(url, {
+          ...options,
+          headers: { 'content-type': 'application/json', ...(csrf ? { 'x-csrf-token': csrf } : {}), ...(options.headers || {}) }
+        });
+      } catch {
+        throw new Error('Unable to reach the local server. Check that the app is running and try again.');
+      }
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'The request could not be completed.');
+      return result;
+    }
+
+    function showMessage(element, text, isError = false) {
+      element.className = text ? `notice${isError ? ' notice-error' : ''}` : '';
+      element.textContent = text;
+    }
+
+    function loadingCard(text) {
+      const element = document.createElement('div');
+      element.className = 'loading-state';
+      element.textContent = text;
+      return element;
+    }
+
+    function emptyCard(title, text) {
+      const element = document.createElement('div');
+      element.className = 'empty-state';
+      const heading = document.createElement('strong');
+      heading.textContent = title;
+      const detail = document.createElement('span');
+      detail.textContent = text;
+      element.append(heading, detail);
+      return element;
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      button.textContent = 'Signing in…';
+      showMessage(document.getElementById('loginMsg'), 'Checking your account…');
+      try {
+        const values = Object.fromEntries(new FormData(form));
+        const result = await api('/api/login', { method: 'POST', body: JSON.stringify(values) });
+        csrf = result.csrf;
+        user = result;
+        showMessage(document.getElementById('loginMsg'), '');
+        await showDashboard();
+      } catch (error) {
+        showMessage(document.getElementById('loginMsg'), error.message, true);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Sign in';
+      }
+    });
+
+    async function showDashboard() {
+      document.body.classList.add('signed-in');
+      document.getElementById('landing').classList.add('hide');
+      document.getElementById('dashboard').classList.remove('hide');
+      document.getElementById('logout').classList.remove('hide');
+      document.getElementById('userLabel').textContent = user.name;
+      document.getElementById('role').textContent = `${user.role} portal`;
+      document.getElementById('role').className = `role-tag role-${user.role.toLowerCase()}`;
+      document.getElementById('welcome').textContent = `Welcome, ${user.name}`;
+      const dashboardNav = document.getElementById('dashboardNav');
+      dashboardNav.replaceChildren();
+      const navLinks = user.role === 'Student'
+        ? [['#content', 'Feedback tasks']]
+        : [['#analyticsArea', 'Analytics']];
+      if (user.role === 'Coordinator' || user.role === 'Administrator') navLinks.push(['#courseCatalogue', 'Courses']);
+      navLinks.forEach(([href, label]) => {
+        const link = document.createElement('a'); link.href = href; link.textContent = label; dashboardNav.append(link);
+      });
+      const tourButton=document.createElement('button');tourButton.type='button';tourButton.className='button button-secondary tour-trigger';tourButton.textContent='Guided tour';tourButton.addEventListener('click',()=>startGuidedTour(user.role,tourButton));dashboardNav.append(tourButton);
+      const content = document.getElementById('content');
+      const notice = document.getElementById('notice');
+      content.replaceChildren(loadingCard('Loading your dashboard…'));
+      showMessage(notice, '');
+
+      if (user.role === 'Student') {
+        document.getElementById('intro').textContent = 'Review your open course tasks and submit or update your feedback.';
+        try {
+          const result = await api('/api/tasks');
+          content.replaceChildren();
+          if (!result.tasks.length) {
+            content.append(emptyCard('No open feedback tasks', 'There are no courses currently accepting feedback.'));
+            return;
+          }
+          content.append(makeStudentProgress(result.tasks));
+          result.tasks.forEach(task => content.append(makeTaskCard(task, notice)));
+        } catch (error) {
+          content.replaceChildren(emptyCard('Dashboard unavailable', error.message));
+        }
+        return;
+      }
+
+      document.getElementById('intro').textContent = user.role === 'Faculty'
+        ? 'A private view of responses and criterion ratings for your teaching assignments.'
+        : user.role === 'Coordinator'
+          ? 'A programme-wide view of assignment feedback and course reference records.'
+          : 'A system-wide view of assignment feedback and course reference records.';
+      try {
+        const result = await api('/api/analytics');
+        renderAnalytics(content, result.groups, result.trend || [], user.role);
+      } catch (error) {
+        content.replaceChildren(emptyCard('Analytics unavailable', error.message));
+      }
+
+      if (user.role === 'Coordinator' || user.role === 'Administrator') addCourseManagement(content, notice);
+    }
+
+    function startGuidedTour(role,trigger){
+      if(window.activeFeedbackTour)window.activeFeedbackTour.close();
+      const common=[
+        {selector:'.metric-strip',title:'Your dashboard at a glance',body:'These totals come from the records available to your signed-in role and update when you change filters.'},
+        {selector:'.performance-chart',title:'Read the performance trend',body:'The line shows cumulative average ratings. The bars beneath it show cumulative response counts. Values are hidden until an assignment reaches five responses.'},
+        {selector:'.criterion-trend-card',title:'Explore each criterion',body:'Choose an eligible assignment to compare clarity, engagement, preparedness, and helpfulness across the same feedback dates. Open the table for accessible values.'},
+        {selector:'.coverage-card',title:'Check response coverage',body:'This map shows assignment counts and whether results meet the minimum. Student names and comments never appear here.'}
+      ];
+      const studentHasTasks=Boolean(document.querySelector('.student-progress'));
+      const steps=role==='Student' ? (studentHasTasks ? [
+        {selector:'.student-progress',title:'Track your progress',body:'This progress indicator is calculated from your own open feedback tasks.'},
+        {selector:'.task-card',title:'Review a course task',body:'Each card shows its real course, instructor, term, due date, and whether you have submitted feedback.'},
+        {selector:'.task-card .rating-grid',title:'Share structured feedback',body:'Rate all four criteria from 1 to 5. Your feedback is stored for the selected course assignment.'}
+      ] : [{selector:'#content .empty-state',title:'No open tasks right now',body:'This account has no eligible feedback task at the moment. Tasks appear here during an active feedback window.'}]) : role==='Faculty' ? common : [
+        ...common.slice(0,2),
+        {selector:'.course-compare-card',title:'Compare courses within a term',body:'Select a term to compare course averages. Only assignment groups that meet the response threshold contribute.'},
+        common[2],common[3],
+        {selector:'#courseCatalogue',title:'Set up a course offering',body:'Create a course or assign an existing course to active faculty and a term. The offering can then appear in eligible student tasks.'}
+      ];
+      let index=0,highlighted=null;
+      const backdrop=document.createElement('div');backdrop.className='tour-backdrop';backdrop.setAttribute('aria-hidden','true');
+      const panel=document.createElement('section');panel.className='tour-panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','tourTitle');panel.setAttribute('aria-describedby','tourDescription');panel.tabIndex=-1;
+      const close=()=>{if(highlighted)highlighted.classList.remove('tour-highlight');panel.remove();backdrop.remove();document.removeEventListener('keydown',onKeyDown);window.activeFeedbackTour=null;trigger.focus()};
+      const onKeyDown=event=>{if(event.key==='Escape'){event.preventDefault();close()}if(event.key==='Tab'){const buttons=[...panel.querySelectorAll('button')],first=buttons[0],last=buttons[buttons.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}};
+      function showStep(nextIndex){
+        while(nextIndex>=0&&nextIndex<steps.length&&!document.querySelector(steps[nextIndex].selector))nextIndex+=1;
+        if(nextIndex<0){close();return}
+        if(nextIndex>=steps.length){close();return}
+        index=nextIndex;if(highlighted)highlighted.classList.remove('tour-highlight');
+        const step=steps[index];highlighted=document.querySelector(step.selector);highlighted.classList.add('tour-highlight');
+        highlighted.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+        panel.replaceChildren();
+        const meta=document.createElement('div');meta.className='tour-meta';
+        const label=document.createElement('span');label.textContent=`${role} walkthrough`;
+        const count=document.createElement('span');count.textContent=`${index+1} of ${steps.length}`;meta.append(label,count);
+        const title=document.createElement('h2');title.id='tourTitle';title.textContent=step.title;
+        const description=document.createElement('p');description.id='tourDescription';description.textContent=step.body;
+        const actions=document.createElement('div');actions.className='tour-actions';
+        const exit=document.createElement('button');exit.type='button';exit.className='tour-exit';exit.textContent='Exit tour';exit.addEventListener('click',close);
+        const previous=document.createElement('button');previous.type='button';previous.className='button button-secondary';previous.textContent='Back';previous.disabled=index===0;previous.addEventListener('click',()=>showStep(index-1));
+        const next=document.createElement('button');next.type='button';next.className='button';next.textContent=index===steps.length-1?'Finish':'Next';next.addEventListener('click',()=>showStep(index+1));
+        actions.append(exit,previous,next);panel.append(meta,title,description,actions);next.focus();
+      }
+      document.body.append(backdrop,panel);document.addEventListener('keydown',onKeyDown);window.activeFeedbackTour={close};showStep(0);
+    }
+
+    function renderAnalytics(content, groups, trend, role) {
+      const area = document.createElement('section');
+      area.className = 'analytics-area';
+      area.id = 'analyticsArea';
+      area.setAttribute('aria-label', `${role} feedback analytics`);
+      content.replaceChildren(area);
+      if (!groups.length) {
+        area.append(emptyCard('No assignment summaries yet', 'Feedback summaries will appear when teaching assignments are available.'));
+        return;
+      }
+      const metricStrip = document.createElement('div');
+      metricStrip.className = 'metric-strip';
+      area.append(metricStrip);
+      const filters = makeAnalyticsFilters(groups, role);
+      area.append(filters.container);
+      const results = document.createElement('div');
+      results.className = 'analytics-results';
+      area.append(results);
+      let currentGroups = groups;
+      filters.exportButton.addEventListener('click', () => downloadAnalyticsCSV(currentGroups));
+      function update() {
+        const filtered = groups.filter(group =>
+          (!filters.values.faculty || group.faculty === filters.values.faculty) &&
+          (!filters.values.course || group.course === filters.values.course) &&
+          (!filters.values.term || group.term === filters.values.term)
+        );
+        currentGroups = filtered;
+        filters.exportButton.disabled = !filtered.length;
+        metricStrip.replaceChildren(...makeRoleMetrics(filtered, role));
+        results.replaceChildren();
+        if (!filtered.length) {
+          results.append(emptyCard('No assignments match these filters', 'Choose another course, term, or faculty member.'));
+          return;
+        }
+        results.append(makeResponseChart(filtered));
+        const eligibleAssignments = new Set(filtered.filter(group => !group.suppressed).map(group => group.assignmentId));
+        const visibleTrend=trend.filter(point => eligibleAssignments.has(point.assignmentId));
+        results.append(makeFacultyPerformanceChart(filtered, visibleTrend, role));
+        results.append(makeCriterionTrendChart(filtered,visibleTrend,role));
+        if(role==='Coordinator'||role==='Administrator')results.append(makeCourseComparison(filtered));
+        results.append(makeCoverageHeatmap(filtered));
+        results.append(makeFeedbackTimeline(filtered));
+        results.append(makeCriteriaInsight(filtered));
+        filtered.forEach(group => {
+          const card = makeAnalyticsCard(group);
+          card.dataset.analyticsResult = 'true';
+          results.append(card);
+        });
+      }
+      filters.container.addEventListener('change', update);
+      filters.reset.addEventListener('click', () => {
+        Object.keys(filters.values).forEach(key => { filters.values[key] = ''; });
+        filters.container.querySelectorAll('select').forEach(select => { select.value = ''; });
+        update();
+      });
+      update();
+    }
+
+    function makeAnalyticsFilters(groups, role) {
+      const container = document.createElement('div');
+      container.className = 'filter-bar';
+      const values = {};
+      function addFilter(key, label, options) {
+        const wrap = document.createElement('label');
+        wrap.textContent = label;
+        const select = document.createElement('select');
+        select.name = key;
+        select.setAttribute('aria-label', `Filter by ${label.toLowerCase()}`);
+        const any = document.createElement('option'); any.value = ''; any.textContent = `All ${label.toLowerCase()}s`; select.append(any);
+        [...new Set(options)].sort().forEach(value => {
+          const option = document.createElement('option'); option.value = value; option.textContent = value; select.append(option);
+        });
+        values[key] = '';
+        select.addEventListener('change', () => { values[key] = select.value; });
+        wrap.append(select); container.append(wrap);
+      }
+      if (role !== 'Faculty') addFilter('faculty', 'Faculty', groups.map(group => group.faculty));
+      addFilter('course', 'Course', groups.map(group => group.course));
+      addFilter('term', 'Academic term', groups.map(group => group.term));
+      const reset = document.createElement('button');
+      reset.type = 'button'; reset.className = 'button button-secondary filter-reset'; reset.textContent = 'Reset filters';
+      container.append(reset);
+      const exportButton = document.createElement('button');
+      exportButton.type = 'button'; exportButton.className = 'button export-button'; exportButton.textContent = 'Export CSV';
+      container.append(exportButton);
+      return { container, values, reset, exportButton };
+    }
+
+    function makeFacultyPerformanceChart(groups, trend, role) {
+      const chart=document.createElement('section');chart.className='card performance-chart';
+      const eligible=groups.filter(group=>!group.suppressed&&Number.isFinite(group.average));
+      const colors=['#168052','#5878bd','#c28a32','#8668b5','#268a9a'];
+      const series=eligible.map((group,index)=>({
+        id:group.assignmentId,
+        label:role==='Faculty'?group.course:`${group.faculty} · ${group.course}`,
+        points:trend.filter(point=>point.assignmentId===group.assignmentId).sort((a,b)=>a.date.localeCompare(b.date)),
+        color:colors[index%colors.length],value:point=>point.average
+      })).filter(item=>item.points.length);
+      const head=document.createElement('div');head.className='trend-head';
+      const heading=document.createElement('div');
+      const title=document.createElement('h2');title.className='analytics-title';title.textContent=role==='Faculty'?'My performance trend':'Faculty performance trend';
+      const subtitle=document.createElement('p');subtitle.className='chart-subtitle';subtitle.textContent='Cumulative feedback average with response volume · 0–5 rating scale';
+      heading.append(title,subtitle);
+      const period=document.createElement('span');period.className='trend-period';
+      const dates=series.flatMap(item=>item.points.map(point=>point.date)).sort();
+      period.textContent=dates.length?`${formatDate(dates[0])} — ${formatDate(dates[dates.length-1])}`:'Live feedback history';
+      head.append(heading,period);chart.append(head);
+      if(!series.length){chart.append(emptyCard('Not enough history to draw a trend','Performance values and response counts stay hidden until an assignment reaches five responses.'));return chart}
+      const stats=document.createElement('div');stats.className='trend-stats';
+      series.forEach(item=>{
+        const latest=item.points[item.points.length-1],first=item.points[0],delta=latest.average-first.average;
+        const stat=document.createElement('div');stat.className='trend-stat';
+        const dot=document.createElement('span');dot.className='trend-dot';dot.style.backgroundColor=item.color;
+        const copy=document.createElement('div');copy.className='trend-stat-copy';
+        const label=document.createElement('span');label.textContent=item.label;
+        const value=document.createElement('strong');value.textContent=`${latest.average.toFixed(2)} / 5`;
+        const change=document.createElement('span');change.className=`trend-change ${Math.abs(delta)<.005?'flat':''}`;change.textContent=`${delta>0?'▲ ':delta<0?'▼ ':'• '}${Math.abs(delta).toFixed(2)}`;change.title='Change since the first threshold-qualified point';
+        copy.append(label,value);stat.append(dot,copy,change);stats.append(stat);
+      });
+      chart.append(stats);
+      const plot=makeAccessibleTrendPlot(series,{includeVolume:true,label:'Cumulative faculty performance and response volume'});chart.append(plot);
+      return chart;
+    }
+
+    function makeAccessibleTrendPlot(series,{includeVolume=false,label='Feedback trend'}={}){
+      const ns='http://www.w3.org/2000/svg';
+      const make=(tag,attrs={})=>{const node=document.createElementNS(ns,tag);for(const [key,value] of Object.entries(attrs))node.setAttribute(key,String(value));return node};
+      const svg=make('svg',{viewBox:'0 0 920 330',class:'trend-plot',role:'group','aria-label':label});
+      const left=66,right=892,top=18,bottom=includeVolume?238:274,volumeTop=252,volumeBottom=289,plotHeight=bottom-top;
+      for(let value=0;value<=5;value++){
+        const y=bottom-(value/5)*plotHeight;svg.append(make('line',{x1:left,y1:y,x2:right,y2:y,class:'trend-grid'}));
+        const tick=make('text',{x:left-13,y:y+4,'text-anchor':'end',class:'trend-axis'});tick.textContent=String(value);svg.append(tick);
+      }
+      const dates=[...new Set(series.flatMap(item=>item.points.map(point=>point.date)))].sort();
+      const dateMin=Date.parse(`${dates[0]}T00:00:00Z`),dateMax=Date.parse(`${dates[dates.length-1]}T00:00:00Z`);
+      const xFor=date=>dateMax===dateMin?(left+right)/2:left+(Date.parse(`${date}T00:00:00Z`)-dateMin)/(dateMax-dateMin)*(right-left);
+      const yFor=value=>bottom-(Math.max(0,Math.min(5,Number(value)))/5)*plotHeight;
+      for(const index of [...new Set([0,Math.floor((dates.length-1)/2),dates.length-1])]){
+        const tick=make('text',{x:xFor(dates[index]),y:316,'text-anchor':index===0?'start':index===dates.length-1?'end':'middle',class:'trend-axis'});tick.textContent=formatDate(dates[index]);svg.append(tick);
+      }
+      if(includeVolume){
+        const maxResponses=Math.max(5,...series.flatMap(item=>item.points.map(point=>point.responses)));
+        const responseLabel=make('text',{x:left-13,y:volumeTop+13,'text-anchor':'end',class:'trend-volume-label'});responseLabel.textContent='N';svg.append(responseLabel);
+        for(const item of series)for(const point of item.points){
+          const height=Math.max(3,(point.responses/maxResponses)*(volumeBottom-volumeTop));
+          const x=xFor(point.date),bar=make('rect',{x:x-7,y:volumeBottom-height,width:14,height,rx:4,class:'trend-volume',tabindex:0,'aria-label':`${item.label}, ${formatDate(point.date)}, ${point.responses} responses`});
+          const title=make('title');title.textContent=`${point.responses} qualifying responses · ${formatDate(point.date)}`;bar.append(title);svg.append(bar);
+          const count=make('text',{x,y:volumeBottom-height-3,'text-anchor':'middle',class:'trend-volume-label'});count.textContent=String(point.responses);svg.append(count);
+        }
+      }
+      series.forEach((item,index)=>{
+        const coords=item.points.map(point=>({x:xFor(point.date),y:yFor(item.value(point)),point}));
+        const path=coords.map((coord,i)=>`${i?'L':'M'} ${coord.x.toFixed(1)} ${coord.y.toFixed(1)}`).join(' ');
+        if(index===0&&coords.length>1)svg.append(make('path',{d:`${path} L ${coords[coords.length-1].x} ${bottom} L ${coords[0].x} ${bottom} Z`,fill:item.color,class:'trend-area'}));
+        svg.append(make('path',{d:path,stroke:item.color,class:'trend-line'}));
+        coords.forEach(({x,y,point})=>{
+          const value=item.value(point),marker=make('circle',{cx:x,cy:y,r:5,fill:item.color,class:'trend-point',tabindex:0,'aria-label':`${item.label}, ${formatDate(point.date)}, ${Number(value).toFixed(2)} out of 5, ${point.responses} responses`});
+          const tip=make('title');tip.textContent=`${item.label} · ${formatDate(point.date)} · ${Number(value).toFixed(2)} / 5 · ${point.responses} responses`;marker.append(tip);svg.append(marker);
+        });
+      });
+      const legend=document.createElement('div');legend.className='trend-key';
+      series.forEach(item=>{const entry=document.createElement('span'),swatch=document.createElement('i');swatch.style.setProperty('--key-color',item.color);entry.append(swatch,document.createTextNode(item.label));legend.append(entry)});
+      if(includeVolume){const entry=document.createElement('span'),swatch=document.createElement('i');swatch.className='volume-key';entry.append(swatch,document.createTextNode('Cumulative responses'));legend.append(entry)}
+      const foot=document.createElement('div');foot.className='trend-foot';
+      const note=document.createElement('span');note.textContent='Only cumulative values at or above 5 responses are shown.';foot.append(note);
+      const details=document.createElement('details');details.className='chart-table';
+      const summary=document.createElement('summary');summary.textContent='View chart data as a table';details.append(summary);
+      const table=document.createElement('table'),thead=document.createElement('thead'),header=document.createElement('tr');
+      ['Series','Date','Average / 5','Cumulative responses'].forEach(text=>{const th=document.createElement('th');th.scope='col';th.textContent=text;header.append(th)});thead.append(header);
+      const tbody=document.createElement('tbody');
+      series.forEach(item=>item.points.forEach(point=>{const row=document.createElement('tr');[item.label,formatDate(point.date),Number(item.value(point)).toFixed(2),String(point.responses)].forEach(text=>{const td=document.createElement('td');td.textContent=text;row.append(td)});tbody.append(row)}));
+      table.append(thead,tbody);const tableWrap=document.createElement('div');tableWrap.className='chart-table-wrap';tableWrap.append(table);details.append(tableWrap);
+      const output=document.createElement('div');output.append(svg,legend,foot,details);return output;
+    }
+
+    function makeCriterionTrendChart(groups,trend,role){
+      const card=document.createElement('section');card.className='card criterion-trend-card';
+      const header=document.createElement('div');header.className='compare-head';
+      const title=document.createElement('h2');title.textContent='Criterion trends';
+      const select=document.createElement('select');select.className='chart-select';select.setAttribute('aria-label','Choose assignment for criterion trends');
+      const eligible=groups.filter(group=>!group.suppressed&&trend.some(point=>point.assignmentId===group.assignmentId));
+      eligible.forEach(group=>{const option=document.createElement('option');option.value=String(group.assignmentId);option.textContent=role==='Faculty'?`${group.course} · ${group.term}`:`${group.faculty} · ${group.course}`;select.append(option)});
+      select.hidden=!eligible.length;
+      header.append(title,select);card.append(header);
+      if(!eligible.length){card.append(emptyCard('Criterion history unavailable','Each criterion trend appears after an assignment reaches five responses.'));return card}
+      const note=document.createElement('p');note.className='chart-subtitle';note.style.margin='8px 0 0';note.textContent='See which teaching dimensions move over time; low-response values remain hidden.';card.append(note);
+      const plotHost=document.createElement('div');card.append(plotHost);
+      function draw(){
+        const selected=Number(select.value),group=eligible.find(item=>item.assignmentId===selected),points=trend.filter(point=>point.assignmentId===selected).sort((a,b)=>a.date.localeCompare(b.date));
+        const palette=['#168052','#5878bd','#c28a32','#8668b5'];
+        const criteria=['clarity','engagement','preparedness','helpfulness'];
+        const series=criteria.map((criterion,index)=>({label:criterion[0].toUpperCase()+criterion.slice(1),color:palette[index],points,value:point=>point.criteria[criterion]}));
+        plotHost.replaceChildren(makeAccessibleTrendPlot(series,{label:`Criterion rating trends for ${group.course}, zero to five scale`}));
+      }
+      select.addEventListener('change',draw);draw();return card;
+    }
+
+    function makeCourseComparison(groups){
+      const card=document.createElement('section');card.className='card course-compare-card';
+      const head=document.createElement('div');head.className='compare-head';
+      const title=document.createElement('h2');title.textContent='Course comparison';
+      const terms=[...new Map(groups.map(group=>[group.termId,{id:group.termId,name:group.term}])).values()].sort((a,b)=>b.id-a.id);
+      const select=document.createElement('select');select.className='chart-select';select.setAttribute('aria-label','Choose term for course comparison');
+      terms.forEach(term=>{const option=document.createElement('option');option.value=String(term.id);option.textContent=term.name;select.append(option)});
+      head.append(title,select);card.append(head);
+      const rows=document.createElement('div');rows.className='compare-rows';card.append(rows);
+      const note=document.createElement('p');note.className='chart-subtitle';note.style.margin='12px 0 0';note.textContent='Only assignment groups meeting the five-response minimum contribute to course averages.';card.append(note);
+      function draw(){
+        const courseMap=new Map();
+        groups.filter(group=>group.termId===Number(select.value)&&!group.suppressed&&Number.isFinite(group.average)).forEach(group=>{
+          const row=courseMap.get(group.course)||{course:group.course,weighted:0,responses:0,assignments:0};row.weighted+=group.average*group.responses;row.responses+=group.responses;row.assignments++;courseMap.set(group.course,row);
+        });
+        const courses=[...courseMap.values()].map(item=>({...item,average:item.weighted/item.responses})).sort((a,b)=>b.average-a.average||a.course.localeCompare(b.course));
+        rows.replaceChildren();
+        if(!courses.length){rows.append(emptyCard('No qualifying courses in this term','Course averages remain hidden until an assignment reaches five responses.'));return}
+        courses.forEach(item=>{
+          const row=document.createElement('div');row.className='compare-row';
+          const name=document.createElement('strong');name.textContent=item.course;name.title=`${item.responses} responses across ${item.assignments} qualifying assignment${item.assignments===1?'':'s'}`;
+          const track=document.createElement('div');track.className='compare-track';track.setAttribute('role','img');track.setAttribute('aria-label',`${item.course}: ${item.average.toFixed(2)} out of 5 from ${item.responses} responses`);
+          const fill=document.createElement('div');fill.className='compare-fill';fill.style.width=`${item.average/5*100}%`;track.append(fill);
+          const score=document.createElement('span');score.className='compare-score';score.textContent=item.average.toFixed(2);
+          row.append(name,track,score);rows.append(row);
+        });
+        if(courses.length<2){const msg=document.createElement('p');msg.className='faculty-line';msg.textContent='One course currently meets the response minimum for this term; more comparisons appear as other courses qualify.';rows.append(msg)}
+      }
+      select.addEventListener('change',draw);draw();return card;
+    }
+
+    function makeCoverageHeatmap(groups) {
+      const card=document.createElement('section');card.className='card coverage-card';
+      const title=document.createElement('h2');title.textContent='Feedback coverage map';
+      const note=document.createElement('p');note.className='chart-subtitle';note.textContent='Assignment response counts and analytics readiness. No student details are shown.';
+      const grid=document.createElement('div');grid.className='coverage-grid';
+      groups.forEach(group=>{
+        const tile=document.createElement('article');tile.className=`coverage-tile ${group.suppressed?'low':'ready'}`;
+        const name=document.createElement('strong');name.textContent=group.course;
+        const term=document.createElement('span');term.textContent=`${group.faculty} · ${group.term}`;
+        const count=document.createElement('span');count.textContent=`${group.responses} responses · ${group.suppressed?'Below minimum':'Analytics ready'}`;
+        tile.append(name,term,count);tile.title=group.suppressed?'Average hidden below five responses':`${Number(group.average).toFixed(2)} average from a qualifying group`;
+        grid.append(tile);
+      });
+      card.append(title,note,grid);return card;
+    }
+
+    function makeFeedbackTimeline(groups) {
+      const card=document.createElement('section');card.className='card cycle-card';
+      const title=document.createElement('h2');title.textContent='Feedback cycle timeline';
+      const list=document.createElement('div');list.className='cycle-list';
+      const terms=new Map();
+      groups.forEach(group=>{if(!terms.has(group.termId))terms.set(group.termId,{name:group.term,opens:group.feedbackOpens,closes:group.feedbackCloses,status:group.windowStatus,assignments:0});terms.get(group.termId).assignments++});
+      [...terms.values()].forEach(item=>{
+        const row=document.createElement('div');row.className='cycle-row';
+        const copy=document.createElement('div');const term=document.createElement('strong');term.textContent=item.name;
+        const dates=document.createElement('span');dates.textContent=`${formatDate(item.opens)} – ${formatDate(item.closes)} · ${item.assignments} assignment${item.assignments===1?'':'s'}`;copy.append(term,dates);
+        const status=document.createElement('span');status.className=`cycle-status ${item.status.toLowerCase()}`;status.textContent=item.status;
+        row.append(copy,status);list.append(row);
+      });
+      card.append(title,list);return card;
+    }
+
+    function makeCriteriaInsight(groups) {
+      const eligible=groups.filter(group=>!group.suppressed&&group.criteria.length);
+      const card=document.createElement('section');card.className='card insight-card';
+      const title=document.createElement('h2');title.textContent='Criteria snapshot';card.append(title);
+      if(!eligible.length){const note=document.createElement('p');note.className='faculty-line';note.textContent='Criterion insights appear after an assignment meets the five-response minimum.';card.append(note);return card}
+      const sums=new Map();
+      eligible.forEach(group=>group.criteria.forEach(item=>{const current=sums.get(item.name)||{score:0,weight:0};current.score+=item.average*group.responses;current.weight+=group.responses;sums.set(item.name,current)}));
+      const values=[...sums.entries()].map(([name,value])=>({name,average:value.score/value.weight}));
+      values.sort((a,b)=>b.average-a.average);
+      const pair=document.createElement('div');pair.className='insight-pair';
+      [[`Highest rated · ${values[0].name}`,values[0].average], [`Review focus · ${values[values.length-1].name}`,values[values.length-1].average]].forEach(([label,score])=>{
+        const item=document.createElement('div');const name=document.createElement('span');name.textContent=label;const value=document.createElement('strong');value.textContent=`${Number(score).toFixed(2)} / 5`;item.append(name,value);pair.append(item);
+      });
+      const note=document.createElement('p');note.className='chart-subtitle';note.style.margin='12px 0 0';note.textContent='Response-weighted descriptive averages from qualifying assignments only.';
+      card.append(pair,note);return card;
+    }
+
+    function formatDate(value) {
+      if(!value)return 'Date unavailable';
+      const date=new Date(`${value}T00:00:00`);
+      return Number.isNaN(date.getTime())?value:new Intl.DateTimeFormat(undefined,{day:'numeric',month:'short',year:'numeric'}).format(date);
+    }
+
+    function downloadAnalyticsCSV(groups) {
+      if(!groups.length)return;
+      const criteria=['clarity','engagement','preparedness','helpfulness'];
+      const rows=[['Faculty','Course','Academic term','Responses','Overall average','Analytics status',...criteria.map(x=>`${x} average`)]];
+      groups.forEach(group=>rows.push([group.faculty,group.course,group.term,group.responses,group.suppressed?'SUPPRESSED':Number(group.average).toFixed(2),group.suppressed?'Below five response minimum':'Available',...criteria.map(name=>{const value=group.criteria.find(item=>item.name===name);return group.suppressed||!value?'SUPPRESSED':Number(value.average).toFixed(2)})]));
+      const csv=rows.map(row=>row.map(value=>{let text=String(value??'');if(/^[=+@\-\t\r]/.test(text))text="'"+text;return `"${text.replace(/"/g,'""')}"`}).join(',')).join('\r\n');
+      const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+      const link=document.createElement('a');link.href=url;link.download=`feedback-summary-${new Date().toISOString().slice(0,10)}.csv`;document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+    }
+
+    function makeRoleMetrics(groups, role) {
+      const responses = groups.reduce((sum, group) => sum + group.responses, 0);
+      const ready = groups.filter(group => !group.suppressed).length;
+      let metrics;
+      if (role === 'Faculty') {
+        metrics = [['Teaching assignments', groups.length], ['Responses received', responses], ['Analytics available', ready]];
+      } else if (role === 'Coordinator') {
+        metrics = [['Courses in view', new Set(groups.map(group => group.course)).size], ['Teaching assignments', groups.length], ['Responses received', responses], ['Below response minimum', groups.filter(group => group.suppressed).length]];
+      } else {
+        metrics = [['Faculty in view', new Set(groups.map(group => group.faculty)).size], ['Courses in view', new Set(groups.map(group => group.course)).size], ['Academic terms', new Set(groups.map(group => group.term)).size], ['Responses received', responses]];
+      }
+      return metrics.map(([label, value]) => {
+        const tile = document.createElement('article'); tile.className = 'metric-tile';
+        const name = document.createElement('span'); name.textContent = label;
+        const number = document.createElement('strong'); number.textContent = String(value);
+        tile.append(name, number); return tile;
+      });
+    }
+
+    function makeTaskCard(task, notice) {
+      const card = document.createElement('article');
+      card.className = 'card task-card';
+      const head = document.createElement('div');
+      head.className = 'card-head';
+      const details = document.createElement('div');
+      const code = document.createElement('div');
+      code.className = 'course-code';
+      code.textContent = task.course.split(' / ')[0];
+      const title = document.createElement('h3');
+      title.textContent = task.course.split(' / ').slice(1).join(' / ');
+      const teacher = document.createElement('p');
+      teacher.className = 'faculty-line';
+      teacher.textContent = task.faculty;
+      details.append(code, title, teacher);
+      const status = document.createElement('span');
+      status.className = `status ${task.submitted ? '' : 'status-pending'}`;
+      status.textContent = task.submitted ? 'Submitted' : 'Awaiting feedback';
+      head.append(details, status);
+      const term = document.createElement('p');
+      term.className = 'term-line';
+      term.textContent = `${task.term || 'Current academic term'}${task.feedbackCloses ? ` · feedback closes ${formatDate(task.feedbackCloses)}` : ''}`;
+      const form = document.createElement('form');
+      form.innerHTML = `
+        <div class="rating-grid">
+          ${ratingField('clarity', 'Clarity')}
+          ${ratingField('engagement', 'Engagement')}
+          ${ratingField('preparedness', 'Preparedness')}
+          ${ratingField('helpfulness', 'Helpfulness')}
+        </div>
+        <label class="comment-label" for="comment-${task.id}">Optional comment</label>
+        <textarea id="comment-${task.id}" name="comment" maxlength="500" placeholder="Share a constructive note (up to 500 characters)"></textarea>
+        <button class="button button-full" type="submit">${task.submitted ? 'Save changes' : 'Submit feedback'}</button>`;
+      for (const key of ['clarity', 'engagement', 'preparedness', 'helpfulness']) {
+        if (task.ratings?.[key]) form.elements[key].value = task.ratings[key];
+      }
+      form.elements.comment.value = task.comment || '';
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = form.querySelector('button');
+        button.disabled = true;
+        button.textContent = 'Saving…';
+        try {
+          const values = Object.fromEntries(new FormData(form));
+          const result = await api('/api/feedback', {
+            method: 'POST',
+            body: JSON.stringify({
+              assignmentId: task.id,
+              ratings: { clarity: +values.clarity, engagement: +values.engagement, preparedness: +values.preparedness, helpfulness: +values.helpfulness },
+              comment: values.comment
+            })
+          });
+          showMessage(notice, result.message);
+          await showDashboard();
+        } catch (error) {
+          showMessage(notice, error.message, true);
+          button.disabled = false;
+          button.textContent = task.submitted ? 'Save changes' : 'Submit feedback';
+        }
+      });
+      card.append(head, term, form);
+      return card;
+    }
+
+    function makeStudentProgress(tasks) {
+      const complete = tasks.filter(task => task.submitted).length;
+      const card = document.createElement('section');
+      card.className = 'card student-progress';
+      card.setAttribute('aria-label', 'Feedback submission progress');
+      const copy = document.createElement('div');
+      const title = document.createElement('h2');
+      title.textContent = 'Your feedback progress';
+      const description = document.createElement('p');
+      description.textContent = 'Completed responses across your open feedback tasks';
+      copy.append(title, description);
+      const progress = document.createElement('progress');
+      progress.max = tasks.length;
+      progress.value = complete;
+      progress.setAttribute('aria-label', `${complete} of ${tasks.length} feedback tasks completed`);
+      const count = document.createElement('span');
+      count.className = 'progress-summary';
+      const percent = Math.round(complete / tasks.length * 100);
+      count.innerHTML = `<svg class="completion-ring" viewBox="0 0 44 44" role="img" aria-label="${percent}% complete"><circle class="ring-track" cx="22" cy="22" r="17"/><circle class="ring-value" cx="22" cy="22" r="17" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - percent}"/><text x="22" y="25">${percent}%</text></svg>`;
+      const countLabel = document.createElement('span'); countLabel.textContent = `${complete} of ${tasks.length} complete`; count.append(countLabel);
+      card.append(copy, count, progress);
+      return card;
+    }
+
+    function ratingField(name, label) {
+      const id = `${name}-rating`;
+      return `<div><label for="${id}">${label}</label><select id="${id}" name="${name}" required>
+        <option value="5">5 — Excellent</option><option value="4">4 — Very good</option>
+        <option value="3">3 — Good</option><option value="2">2 — Fair</option>
+        <option value="1">1 — Needs improvement</option></select></div>`;
+    }
+
+    function makeAnalyticsCard(group) {
+      const card = document.createElement('article');
+      card.className = 'card';
+      const code = document.createElement('div');
+      code.className = 'course-code';
+      code.textContent = group.course.split(' / ')[0];
+      const title = document.createElement('h3');
+      title.textContent = group.course.split(' / ').slice(1).join(' / ');
+      const teacher = document.createElement('p');
+      teacher.className = 'faculty-line';
+      teacher.textContent = `${group.faculty} · ${group.term}`;
+      const stats = document.createElement('div');
+      stats.className = 'analytics-stats';
+      stats.innerHTML = `<span><strong>${group.responses}</strong> responses</span><span>Overall feedback</span>`;
+      card.append(code, title, teacher, stats);
+      if (group.suppressed) {
+        const threshold = document.createElement('div');
+        threshold.className = 'threshold';
+        threshold.textContent = `Results are hidden until at least 5 responses are available. ${group.responses} received so far.`;
+        card.append(threshold);
+        return card;
+      }
+      const overall = document.createElement('div');
+      overall.className = 'overall';
+      const value = document.createElement('strong');
+      value.textContent = Number(group.average).toFixed(2);
+      const scale = document.createElement('span');
+      scale.textContent = 'out of 5 overall';
+      overall.append(value, scale);
+      card.append(overall);
+      group.criteria.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'metric';
+        const label = document.createElement('span');
+        label.textContent = item.name[0].toUpperCase() + item.name.slice(1);
+        const track = document.createElement('div');
+        track.className = 'track';
+        track.setAttribute('role', 'img');
+        track.setAttribute('aria-label', `${item.name} average ${item.average} out of 5`);
+        const fill = document.createElement('div');
+        fill.className = 'fill';
+        fill.style.width = `${Math.max(0, Math.min(100, item.average / 5 * 100))}%`;
+        track.append(fill);
+        const score = document.createElement('strong');
+        score.textContent = Number(item.average).toFixed(2);
+        row.append(label, track, score);
+        card.append(row);
+      });
+      return card;
+    }
+
+    function makeResponseChart(groups) {
+      const chart = document.createElement('section');
+      chart.className = 'card analytics-chart';
+      chart.setAttribute('aria-labelledby', 'response-chart-title');
+      const heading = document.createElement('div');
+      heading.className = 'chart-heading';
+      heading.innerHTML = '<h2 id="response-chart-title">Response overview</h2><span>Based on current database results</span>';
+      chart.append(heading);
+      const scale = Math.max(5, ...groups.map(group => group.responses));
+      groups.forEach(group => {
+        const row = document.createElement('div');
+        row.className = `chart-row${group.suppressed ? ' is-suppressed' : ''}`;
+        const label = document.createElement('div');
+        label.className = 'chart-label';
+        const course = document.createElement('strong');
+        course.textContent = group.course;
+        const term = document.createElement('span');
+        term.textContent = `${group.faculty} · ${group.term}`;
+        label.append(course, term);
+        const track = document.createElement('div');
+        track.className = 'chart-track';
+        track.style.setProperty('--threshold-position', `${Math.min(100, 5 / scale * 100)}%`);
+        track.setAttribute('role', 'img');
+        track.setAttribute('aria-label', `${group.course}: ${group.responses} responses${group.suppressed ? ', average hidden below five responses' : `, average ${Number(group.average).toFixed(2)} out of 5`}`);
+        const bar = document.createElement('div');
+        bar.className = 'chart-bar';
+        bar.style.width = `${Math.max(0, group.responses / scale * 100)}%`;
+        bar.title = `${group.responses} of ${scale} responses`;
+        track.append(bar);
+        const value = document.createElement('div');
+        value.className = 'chart-value';
+        const count = document.createElement('strong');
+        count.textContent = `${group.responses} response${group.responses === 1 ? '' : 's'}`;
+        const average = document.createElement('span');
+        average.textContent = group.suppressed ? 'Average hidden' : `${Number(group.average).toFixed(2)} / 5 average`;
+        value.append(count, average);
+        row.append(label, track, value);
+        chart.append(row);
+      });
+      const legend = document.createElement('div');
+      legend.className = 'chart-legend';
+      legend.innerHTML = '<span><i class="legend-dot" aria-hidden="true"></i>Analytics available (5+)</span><span><i class="legend-dot pending" aria-hidden="true"></i>Below response threshold</span>';
+      chart.append(legend);
+      return chart;
+    }
+
+    async function addCourseManagement(content, notice) {
+      const formCard = document.createElement('article');
+      formCard.className = 'card management';
+      formCard.innerHTML = `
+        <div class="eyebrow">Reference data</div><h3 style="margin-top:5px">Add a course</h3>
+        <p class="faculty-line">Create a reusable course record, then assign it as an offering below.</p>
+        <form><label for="course-code">Course code</label><input id="course-code" name="code" maxlength="20" pattern="[A-Z0-9-]{2,20}" placeholder="e.g. CSE310" required>
+        <label for="course-title">Course title</label><input id="course-title" name="title" minlength="3" placeholder="e.g. Database Lab" required>
+        <button class="button button-full" type="submit">Create course</button></form>`;
+      const offeringCard = document.createElement('article');
+      offeringCard.className = 'card management';
+      offeringCard.innerHTML = `<div class="eyebrow">Teaching setup</div><h3 style="margin-top:5px">Assign a course offering</h3>
+        <p class="faculty-line">Connect a course to a faculty member and term so it can appear in eligible student tasks.</p>
+        <form id="offering-form"><label for="offering-course">Course</label><select id="offering-course" name="courseId" required><option value="">Loading courses…</option></select>
+        <label for="offering-faculty">Faculty</label><select id="offering-faculty" name="facultyId" required><option value="">Loading faculty…</option></select>
+        <label for="offering-term">Academic term</label><select id="offering-term" name="termId" required><option value="">Loading terms…</option></select>
+        <button class="button button-full" type="submit">Assign offering</button></form>`;
+      const listCard = document.createElement('article');
+      listCard.className = 'card management';
+      listCard.id = 'courseCatalogue';
+      listCard.innerHTML = '<div class="eyebrow">Reference data</div><h3 style="margin-top:5px">Courses</h3><p class="faculty-line">Course records currently in the database.</p>';
+      const list = document.createElement('ul');
+      list.className = 'course-list';
+      listCard.append(list);
+      async function loadReferences() {
+        const result = await api('/api/reference-data');
+        function fill(id, items, label) {
+          const select=document.getElementById(id);select.replaceChildren();
+          const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=`Choose ${label}`;select.append(placeholder);
+          items.forEach(item=>{const option=document.createElement('option');option.value=String(item.id);option.textContent=item.label;select.append(option)});
+        }
+        fill('offering-course',result.courses.map(item=>({id:item.id,label:`${item.code} · ${item.title}`})),'a course');
+        fill('offering-faculty',result.faculty.map(item=>({id:item.id,label:item.name})),'a faculty member');
+        fill('offering-term',result.terms.map(item=>({id:item.id,label:`${item.name} · ${formatDate(item.opens)}–${formatDate(item.closes)}`})),'an academic term');
+      }
+      async function loadCourses() {
+        const loading = document.createElement('li');
+        loading.className = 'loading-state';
+        loading.textContent = 'Loading courses…';
+        list.replaceChildren(loading);
+        try {
+          const result = await api('/api/courses');
+          list.replaceChildren();
+          if (!result.courses.length) {
+            const empty = document.createElement('li');
+            empty.textContent = 'No course records yet.';
+            list.append(empty);
+          }
+          result.courses.forEach(course => {
+            const row = document.createElement('li');
+            const title = document.createElement('span');
+            title.textContent = course.title;
+            const code = document.createElement('strong');
+            code.textContent = course.code;
+            row.append(title, code);
+            list.append(row);
+          });
+        } catch (error) {
+          list.replaceChildren();
+          const row = document.createElement('li');
+          row.textContent = error.message;
+          list.append(row);
+        }
+      }
+      formCard.querySelector('form').addEventListener('submit', async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const button = form.querySelector('button');
+        button.disabled = true;
+        button.textContent = 'Creating…';
+        try {
+          const result = await api('/api/courses', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+          showMessage(notice, result.message);
+          form.reset();
+          await Promise.all([loadCourses(),loadReferences()]);
+        } catch (error) {
+          showMessage(notice, error.message, true);
+        } finally {
+          button.disabled = false;
+          button.textContent = 'Create course';
+        }
+      });
+      offeringCard.querySelector('form').addEventListener('submit',async event=>{
+        event.preventDefault();const form=event.currentTarget;const button=form.querySelector('button');button.disabled=true;button.textContent='Assigning…';
+        try{
+          const result=await api('/api/offerings',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+          await showDashboard();showMessage(document.getElementById('notice'),result.message);
+        }catch(error){showMessage(notice,error.message,true)}finally{button.disabled=false;button.textContent='Assign offering'}
+      });
+      content.append(formCard, offeringCard, listCard);
+      try { await Promise.all([loadCourses(),loadReferences()]); }
+      catch(error){showMessage(notice,error.message,true)}
+    }
+
+    document.getElementById('logout').addEventListener('click', async event => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try {
+        await api('/api/logout', { method: 'POST' });
+        location.reload();
+      } catch (error) {
+        showMessage(document.getElementById('notice'), error.message, true);
+        button.disabled = false;
+      }
+    });
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.body.classList.add('motion-ready');
+      const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); }
+      }), { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+    } else {
+      document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
+    }
+  </script>
+</body>
+</html>

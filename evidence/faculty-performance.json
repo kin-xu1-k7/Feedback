@@ -1,0 +1,70 @@
+{
+  "capturedAt": "2026-10-20T13:19:24.679Z",
+  "groups": [
+    {
+      "faculty": "Dr. Meera Rao",
+      "course": "CSE201 / Database Systems",
+      "term": "Fall 2026",
+      "responses": 6,
+      "average": 4.08,
+      "suppressed": false,
+      "criteria": [
+        {
+          "name": "clarity",
+          "average": 3.5
+        },
+        {
+          "name": "engagement",
+          "average": 5
+        },
+        {
+          "name": "preparedness",
+          "average": 3.5
+        },
+        {
+          "name": "helpfulness",
+          "average": 4.33
+        }
+      ],
+      "feedbackOpens": "2026-10-01",
+      "feedbackCloses": "2026-11-30",
+      "windowStatus": "Open"
+    },
+    {
+      "faculty": "Prof. Kabir Sen",
+      "course": "CSE201 / Database Systems",
+      "term": "Fall 2026",
+      "responses": 3,
+      "average": null,
+      "suppressed": true,
+      "criteria": [],
+      "feedbackOpens": "2026-10-01",
+      "feedbackCloses": "2026-11-30",
+      "windowStatus": "Open"
+    },
+    {
+      "faculty": "Dr. Meera Rao",
+      "course": "CSE205 / Web Engineering",
+      "term": "Fall 2026",
+      "responses": 1,
+      "average": null,
+      "suppressed": true,
+      "criteria": [],
+      "feedbackOpens": "2026-10-01",
+      "feedbackCloses": "2026-11-30",
+      "windowStatus": "Open"
+    },
+    {
+      "faculty": "Prof. Kabir Sen",
+      "course": "CSE206 / web dev",
+      "term": "Fall 2026",
+      "responses": 0,
+      "average": null,
+      "suppressed": true,
+      "criteria": [],
+      "feedbackOpens": "2026-10-01",
+      "feedbackCloses": "2026-11-30",
+      "windowStatus": "Open"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+﻿{
+    "capturedAt":  "2026-10-20T14:02:21Z",
+    "source":  "Coordinator-authorized aggregate analytics endpoint",
+    "responseThreshold":  5,
+    "points":  [
+                   {
+                       "date":  "2026-10-09",
+                       "responses":  5,
+                       "average":  4,
+                       "criteria":  {
+                                        "clarity":  3.4,
+                                        "engagement":  5,
+                                        "preparedness":  3.4,
+                                        "helpfulness":  4.2
+                                    }
+                   },
+                   {
+                       "date":  "2026-10-10",
+                       "responses":  6,
+                       "average":  4.08,
+                       "criteria":  {
+                                        "clarity":  3.5,
+                                        "engagement":  5,
+                                        "preparedness":  3.5,
+                                        "helpfulness":  4.33
+                                    }
+                   }
+               ]
+}

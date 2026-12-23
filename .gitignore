@@ -1,0 +1,24 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and runtime output
+node_modules/
+*.log
+
+# Local database and browser state
+/data/mysql/
+/data/edge-profile/
+**/edge-profile/
+**/edge-temp-profile/
+
+# Compiled binaries
+*.exe
+*.dll
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

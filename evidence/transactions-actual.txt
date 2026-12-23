@@ -1,0 +1,80 @@
+﻿--------------
+CREATE TEMPORARY TABLE tx_demo (id INT PRIMARY KEY, value_text VARCHAR(40))
+--------------
+
+--------------
+INSERT INTO tx_demo VALUES (1,'original')
+--------------
+
+--------------
+START TRANSACTION
+--------------
+
+--------------
+UPDATE tx_demo SET value_text='first change' WHERE id=1
+--------------
+
+--------------
+SAVEPOINT before_second_change
+--------------
+
+--------------
+UPDATE tx_demo SET value_text='second change' WHERE id=1
+--------------
+
+--------------
+SELECT value_text AS before_savepoint_rollback FROM tx_demo
+--------------
+
++---------------------------+
+| before_savepoint_rollback |
++---------------------------+
+| second change             |
++---------------------------+
+--------------
+ROLLBACK TO SAVEPOINT before_second_change
+--------------
+
+--------------
+SELECT value_text AS after_savepoint_rollback FROM tx_demo
+--------------
+
++--------------------------+
+| after_savepoint_rollback |
++--------------------------+
+| first change             |
++--------------------------+
+--------------
+ROLLBACK
+--------------
+
+--------------
+SELECT value_text AS after_full_rollback FROM tx_demo
+--------------
+
++---------------------+
+| after_full_rollback |
++---------------------+
+| original            |
++---------------------+
+--------------
+START TRANSACTION
+--------------
+
+--------------
+UPDATE tx_demo SET value_text='committed change' WHERE id=1
+--------------
+
+--------------
+COMMIT
+--------------
+
+--------------
+SELECT value_text AS after_commit FROM tx_demo
+--------------
+
++------------------+
+| after_commit     |
++------------------+
+| committed change |
++------------------+

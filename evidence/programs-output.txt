@@ -1,0 +1,31 @@
+INDEX_NAME	TABLE_NAME	COLUMN_NAME
+ix_assignment_term_course	faculty_course	term_id
+ix_assignment_term_course	faculty_course	course_id
+ix_assignment_term_course	faculty_course	faculty_id
+ix_feedback_assignment	feedback	assignment_id
+ix_feedback_assignment	feedback	submitted_at
+assignment_id	faculty_id	faculty	course_id	course_code	course	term_id	term_name	response_count	overall_average
+1	1	Dr. Meera Rao	1	CSE201	Database Systems	1	Fall 2026	6	4.50
+2	2	Prof. Kabir Sen	1	CSE201	Database Systems	1	Fall 2026	3	4.50
+3	1	Dr. Meera Rao	2	CSE205	Web Engineering	1	Fall 2026	0	NULL
+faculty_id	faculty	response_count	overall_average
+1	Dr. Meera Rao	6	4.50
+2	Prof. Kabir Sen	3	4.50
+criterion	rating_count	average_rating
+clarity	6	4.00
+engagement	6	5.00
+preparedness	6	4.00
+helpfulness	6	5.00
+course_code	course	term_name	response_count	overall_average
+CSE201	Database Systems	Fall 2026	9	4.50
+responses	clarity_average
+6	4.00
+faculty_name	response_count	overall_average
+Dr. Meera Rao	6	4.50
+faculty_name	response_count	overall_average
+Prof. Kabir Sen	3	4.50
+before_count
+3
+after_count
+4
+date-window insertion exit=1; output=ERROR 1644 (45000) at line 1: Feedback window is closed

@@ -1,0 +1,20 @@
+health {"status":"ok","database":"connected"}
+student-login Student
+tasks {"tasks":[{"id":2,"course":"CSE201 / Database Systems","faculty":"Prof. Kabir Sen","submitted":true,"comment":"Good course","ratings":{"clarity":4,"engagement":5,"preparedness":4,"helpfulness":5}},{"id":1,"course":"CSE201 / Database Systems","faculty":"Dr. Meera Rao","submitted":true,"comment":"Clear examples","ratings":{"clarity":4,"engagement":5,"preparedness":4,"helpfulness":5}},{"id":3,"course":"CSE205 / Web Engineering","faculty":"Dr. Meera Rao","submitted":false,"comment":null,"ratings":{"clarity":null,"engagement":null,"preparedness":null,"helpfulness":null}}]}
+create Feedback submitted.
+edit Feedback updated.
+invalid-rating HTTP 400
+student-analytics HTTP 403
+wrong-password HTTP 401
+faculty-login Faculty
+faculty-analytics {"groups":[{"faculty":"Dr. Meera Rao","course":"CSE201 / Database Systems","term":"Fall 2026","responses":6,"average":4.5,"suppressed":false,"criteria":[{"name":"clarity","average":4},{"name":"engagement","average":5},{"name":"preparedness","average":4},{"name":"helpfulness","average":5}]},{"faculty":"Dr. Meera Rao","course":"CSE205 / Web Engineering","term":"Fall 2026","responses":1,"average":null,"suppressed":true,"criteria":[]}]}
+faculty2-analytics {"groups":[{"faculty":"Prof. Kabir Sen","course":"CSE201 / Database Systems","term":"Fall 2026","responses":3,"average":null,"suppressed":true,"criteria":[]}]}
+coordinator-login Coordinator
+filter {"groups":[{"faculty":"Dr. Meera Rao","course":"CSE201 / Database Systems","term":"Fall 2026","responses":6,"average":4.5,"suppressed":false,"criteria":[{"name":"clarity","average":4},{"name":"engagement","average":5},{"name":"preparedness","average":4},{"name":"helpfulness","average":5}]},{"faculty":"Prof. Kabir Sen","course":"CSE201 / Database Systems","term":"Fall 2026","responses":3,"average":null,"suppressed":true,"criteria":[]}]}
+course-create Course created.
+admin-login Administrator
+logout success; subsequent task request HTTP 401
+closed-window API HTTP 400 (expected 400)
+inactive-account HTTP 401 (expected 401)
+invalid-CSRF HTTP 403 (expected 403)
+course-list {"courses":[{"code":"CSE201","title":"Database Systems"},{"code":"CSE205","title":"Web Engineering"},{"code":"CSE206","title":"web dev"}]}

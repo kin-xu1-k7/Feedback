@@ -1,0 +1,21 @@
+﻿erDiagram
+  APP_ROLE ||--o{ USER_ACCOUNT : assigns
+  USER_ACCOUNT ||--o| STUDENT : profile
+  USER_ACCOUNT ||--o| FACULTY : profile
+  FACULTY ||--o{ FACULTY_COURSE : teaches
+  COURSE ||--o{ FACULTY_COURSE : offered_as
+  ACADEMIC_TERM ||--o{ FACULTY_COURSE : schedules
+  STUDENT ||--o{ FEEDBACK : submits
+  FACULTY_COURSE ||--o{ FEEDBACK : receives
+  FEEDBACK ||--|{ FEEDBACK_RATING : rates
+  FEEDBACK ||--o{ FEEDBACK_AUDIT : records
+  APP_ROLE { tinyint role_id PK string role_name UK }
+  USER_ACCOUNT { int user_id PK tinyint role_id FK string email UK string display_name string password_hash boolean active }
+  STUDENT { int student_id PK int user_id FK_UK string student_code UK string program }
+  FACULTY { int faculty_id PK int user_id FK_UK string faculty_code UK string department }
+  COURSE { int course_id PK string course_code UK string title string department }
+  ACADEMIC_TERM { int term_id PK string term_name date starts_on date ends_on date feedback_opens date feedback_closes }
+  FACULTY_COURSE { int assignment_id PK int faculty_id FK int course_id FK int term_id FK }
+  FEEDBACK { int feedback_id PK int student_id FK int assignment_id FK string comment datetime submitted_at datetime updated_at }
+  FEEDBACK_RATING { int feedback_id PK_FK string criterion PK enum rating }
+  FEEDBACK_AUDIT { bigint audit_id PK int feedback_id string action_type datetime changed_at }

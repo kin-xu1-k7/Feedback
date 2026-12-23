@@ -1,0 +1,8 @@
+term_name
+Temporary rollback
+term_name
+Fall 2026
+title
+Temporary title
+course_code	title
+DEMO-COMMIT	Commit demonstration

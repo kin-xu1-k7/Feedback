@@ -1,0 +1,67 @@
+student_code	course_code	faculty	term_name	submitted_at
+S1001	CSE201	Dr. Meera Rao	Fall 2026	2026-10-05 00:00:00
+S1002	CSE201	Dr. Meera Rao	Fall 2026	2026-10-06 00:00:00
+S1003	CSE201	Dr. Meera Rao	Fall 2026	2026-10-07 00:00:00
+S1004	CSE201	Dr. Meera Rao	Fall 2026	2026-10-08 00:00:00
+S1005	CSE201	Dr. Meera Rao	Fall 2026	2026-10-09 00:00:00
+S1006	CSE201	Dr. Meera Rao	Fall 2026	2026-10-10 00:00:00
+S1001	CSE201	Prof. Kabir Sen	Fall 2026	2026-10-11 00:00:00
+S1002	CSE201	Prof. Kabir Sen	Fall 2026	2026-10-12 00:00:00
+S1003	CSE201	Prof. Kabir Sen	Fall 2026	2026-10-13 00:00:00
+assignment_id	course_code	faculty	responses
+1	CSE201	Dr. Meera Rao	6
+2	CSE201	Prof. Kabir Sen	3
+3	CSE205	Dr. Meera Rao	0
+faculty_code	faculty_code	department
+F100	F101	Computer Science
+faculty_code	responses	avg_rating
+F100	6	4.50
+F101	3	4.50
+course_code	title	responses	average
+CSE201	Database Systems	9	4.50
+CSE205	Web Engineering	0	NULL
+assignment_id	criterion	ratings	average
+1	clarity	6	4.00
+1	engagement	6	5.00
+1	preparedness	6	4.00
+1	helpfulness	6	5.00
+2	clarity	3	4.00
+2	engagement	3	5.00
+2	preparedness	3	4.00
+2	helpfulness	3	5.00
+assignment_id	faculty	course	response_count
+1	Dr. Meera Rao	Database Systems	6
+faculty_code
+F100
+F101
+course_id
+1
+2
+course_code
+CSE205
+DEMO-COMMIT
+feedback_id	submitted_at	comment
+9	2026-10-13 00:00:00	Helpful feedback
+8	2026-10-12 00:00:00	Clear lectures
+7	2026-10-11 00:00:00	Good course
+6	2026-10-10 00:00:00	More practice please
+5	2026-10-09 00:00:00	Useful exercises
+term_name	assignment_count	responses	mean
+Fall 2026	3	9	4.50
+criterion	rating	rating_count
+clarity	4	9
+engagement	5	9
+preparedness	4	9
+helpfulness	5	9
+student_code
+S1001
+S1002
+S1003
+S1004
+S1005
+S1006
+S1007
+course_code	course	term_name	response_count	overall_average
+CSE201	Database Systems	Fall 2026	6	4.50
+CSE201	Database Systems	Fall 2026	3	4.50
+CSE205	Web Engineering	Fall 2026	0	NULL
